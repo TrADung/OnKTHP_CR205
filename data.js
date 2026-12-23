@@ -2511,429 +2511,667 @@ const QUIZ_BANK = [
   }
 ];
 
-// ==================== BỘ CÔNG THỨC, BÀI TẬP VÍ DỤ & TỰ LUẬN ====================
-const FORMULA_AND_ESSAY_DATA = [
+// ==================== TỰ LUẬN NGẮN (41 CÂU TÁCH RIÊNG) ====================
+const SHORT_ESSAY_DATA = [
   {
     "id": 1,
-    "shortTitle": "1. Dạng 1: Lập lịch CPU",
-    "title": "Dạng 1: Lập lịch CPU (SRTF, Priority Preemptive, Round Robin)",
-    "sections": [
-      {
-        "heading": "1.1. Bộ công thức bắt buộc & Quy trình 3 bước",
-        "intro": "TAT = CT (FT) − AT  |  WT = TAT − BT  |  Avg = Tổng / Số tiến trình",
-        "bullets": [
-          {
-            "key": "Bước 1 – Lập bảng lịch trình:",
-            "text": "Theo dõi từng mốc thời gian t khi có tiến trình mới đến (AT) hoặc tiến trình cũ chạy xong / hết lượng tử q. Ghi rõ số thời gian còn lại (BT còn lại) trong ngoặc."
-          },
-          {
-            "key": "Bước 2 – Vẽ biểu đồ Gantt:",
-            "text": "Gộp các khoảng thời gian một tiến trình chạy liên tục thành 1 ô duy nhất. Chỉ kẻ vạch khi đổi tiến trình."
-          },
-          {
-            "key": "Bước 3 – Điền bảng kết quả:",
-            "text": "Lấy mốc kết thúc cuối cùng của mỗi tiến trình trên Gantt làm CT (FT), sau đó tính lần lượt TAT = CT − AT, rồi WT = TAT − BT và trung bình."
-          },
-          {
-            "key": "SRTF (Preemptive):",
-            "text": "Tại mọi thời điểm, chọn tiến trình có BT còn lại nhỏ nhất. Tiến trình mới đến ngắn hơn sẽ cướp CPU ngay. Nhớ trừ thời gian đã chạy trước khi so sánh."
-          },
-          {
-            "key": "Priority Preemptive:",
-            "text": "Chọn tiến trình có độ ưu tiên cao nhất (thường số nhỏ = ưu tiên cao). Bằng nhau thì ưu tiên đến trước. Tiến trình mới có số Priority nhỏ hơn sẽ cướp CPU ngay."
-          },
-          {
-            "key": "Round Robin (RR):",
-            "text": "Chạy vòng tròn mỗi lượt tối đa q. Bẫy thường gặp: \"Sự kiện bên trong ưu tiên hơn bên ngoài\" → hết q vào hàng đợi trước tiến trình mới đến cùng mốc."
-          },
-          {
-            "key": "Mẹo kiểm tra nhanh:",
-            "text": "Mốc cuối cùng của biểu đồ Gantt luôn bằng tổng cột BT (nếu CPU không bị rảnh). Mọi giá trị WT ≥ 0; nếu ra số âm là bạn đã lấy nhầm mốc CT/FT."
-          }
-        ]
-      }
-    ]
+    "numLabel": "Câu 1",
+    "topic": "arch",
+    "topicName": "Kiến trúc, Bus & Pipeline",
+    "question": "Các giai đoạn của chu kỳ Bus gồm những bước nào?",
+    "hint": "5 bước theo trình tự từ yêu cầu đến giải phóng.",
+    "answer": "1. Bus Request → 2. Bus Grant → 3. Address Transfer → 4. Data Transfer → 5. Bus Release.",
+    "explanation": "Thiết bị yêu cầu bus (Request), bộ điều phối cấp quyền (Grant), truyền địa chỉ đích, truyền dữ liệu, sau đó giải phóng bus cho thiết bị khác."
   },
   {
     "id": 2,
-    "shortTitle": "2. Dạng 2: Thuật toán Banker",
-    "title": "Dạng 2: Thuật toán Banker (Tránh bế tắc Deadlock)",
-    "sections": [
-      {
-        "heading": "2.1. Công thức & Các bước kiểm tra an toàn",
-        "intro": "Need = Max − Allocation  |  Available = Total − Tổng Allocation",
-        "bullets": [
-          {
-            "key": "Câu a – Tính Need & Available:",
-            "text": "Lấy từng phần tử hàng của Max trừ Allocation. Nếu đề chưa cho Available, cộng dọc từng cột Allocation rồi lấy Total trừ đi."
-          },
-          {
-            "key": "Câu b & c – Kiểm tra an toàn:",
-            "text": "Khởi tạo Work = Available, Finish[i] = False. Tìm Pi chưa xong thỏa Need[i] ≤ Work (so sánh từng thành phần). Nếu thỏa: Work = Work + Allocation[i], Finish[i] = True, ghi Pi vào chuỗi an toàn. Lặp đến khi tất cả đều True (kết thúc với Work = Total)."
-          },
-          {
-            "key": "Câu d – Xét yêu cầu Request[i] mới:",
-            "text": "Kiểm tra 2 điều kiện: (1) Request[i] ≤ Need[i] và (2) Request[i] ≤ Available. Sai 1 trong 2 → từ chối ngay."
-          },
-          {
-            "key": "Giả định cấp phát & kiểm tra lại:",
-            "text": "Available' = Available − Req; Alloc[i]' = Alloc[i] + Req; Need[i]' = Need[i] − Req. Chạy lại kiểm tra an toàn: tìm được chuỗi an toàn → Đáp ứng ngay; không → Từ chối (chờ)."
-          }
-        ]
-      }
-    ]
+    "numLabel": "Câu 2",
+    "topic": "arch",
+    "topicName": "Kiến trúc, Bus & Pipeline",
+    "question": "Theo vai trò, hệ thống Bus được chia thành những loại nào?",
+    "hint": "3 loại bus cơ bản.",
+    "answer": "Bus địa chỉ (Address Bus), Bus dữ liệu (Data Bus), Bus điều khiển (Control Bus).",
+    "explanation": "Address Bus định vị ô nhớ/cổng I/O (1 chiều); Data Bus truyền dữ liệu (2 chiều); Control Bus truyền tín hiệu đọc/ghi/ngắt/clock."
   },
   {
     "id": 3,
-    "shortTitle": "3. Dạng 3: Thay thế trang",
-    "title": "Dạng 3: Thuật toán Thay thế trang (FIFO, LRU, OPT)",
-    "sections": [
-      {
-        "heading": "3.1. Công thức & Cách nhìn nhanh trên bảng",
-        "intro": "Hit Ratio = (Hit / Tổng) × 100%  |  Fault Rate = (Fault / Tổng) × 100%",
-        "bullets": [
-          {
-            "key": "FIFO (First-In First-Out):",
-            "text": "Trang nạp vào sớm nhất (nằm lâu nhất) sẽ bị thay thế. Không quan tâm nó có được Hit lại hay không; cứ theo đúng thứ tự vòng tròn khung nạp."
-          },
-          {
-            "key": "LRU (Least Recently Used):",
-            "text": "Trang lâu rồi chưa được sử dụng nhất sẽ bị thay thế. Nhìn ngược sang TRÁI chuỗi tham chiếu; trang nào xuất hiện xa nhất thì đuổi."
-          },
-          {
-            "key": "OPT (Optimal):",
-            "text": "Trang lâu nhất mới được dùng lại trong tương lai sẽ bị thay. Nhìn về phía bên PHẢI chuỗi; trang nào không bao giờ dùng nữa hoặc xuất hiện xa nhất thì đuổi."
-          },
-          {
-            "key": "Mẹo kiểm tra:",
-            "text": "Luôn cộng lại: Page Hit + Page Fault = Tổng số phần tử của dãy tham chiếu ban đầu."
-          }
-        ]
-      }
-    ]
+    "numLabel": "Câu 3",
+    "topic": "arch",
+    "topicName": "Kiến trúc, Bus & Pipeline",
+    "question": "Theo vị trí và phạm vi hoạt động, Bus được chia thành những loại nào?",
+    "hint": "3 cấp phạm vi từ trong ra ngoài.",
+    "answer": "Bus nội bộ (Internal Bus), Bus hệ thống (System Bus), Bus mở rộng (Expansion Bus).",
+    "explanation": "Internal Bus nằm trong CPU; System Bus nối CPU với RAM; Expansion Bus nối với thiết bị ngoại vi (PCIe, USB...)."
   },
   {
     "id": 4,
-    "shortTitle": "4. Dạng 4: Cấp phát liên tục",
-    "title": "Dạng 4: Cấp phát Bộ nhớ liên tục (First-fit, Best-fit)",
-    "sections": [
-      {
-        "heading": "4.1. Nguyên lý & Tiêu chí so sánh thường hỏi",
-        "bullets": [
-          {
-            "key": "First-fit:",
-            "text": "Duyệt các vùng trống từ đầu danh sách, gặp vùng trống đầu tiên đủ lớn (≥ kích thước tiến trình) thì cấp phát ngay và cập nhật phần còn dư."
-          },
-          {
-            "key": "Best-fit:",
-            "text": "Quét toàn bộ các vùng trống hiện có, chọn vùng trống nhỏ nhất nhưng vẫn đủ chứa tiến trình rồi cập nhật phần còn dư."
-          },
-          {
-            "key": "Các ý so sánh thường hỏi:",
-            "text": "Đếm số tiến trình cấp phát thành công, chỉ ra tiến trình bị từ chối (nếu có), tính tổng bộ nhớ trống còn lại và nhận xét về phân mảnh ngoài (tổng trống đủ nhưng không liên tục)."
-          }
-        ]
-      }
-    ]
+    "numLabel": "Câu 4",
+    "topic": "arch",
+    "topicName": "Kiến trúc, Bus & Pipeline",
+    "question": "Viết công thức tính thời gian truy cập bộ nhớ trung bình (AMAT)?",
+    "hint": "Liên quan Hit Time, Miss Rate, Miss Penalty.",
+    "answer": "AMAT = Hit Time + Miss Rate × Miss Penalty",
+    "explanation": "Trong đó Miss Rate = 1 − Hit Ratio. Mọi truy cập đều tốn Hit Time; nếu bị trượt (Miss) thì cộng thêm phạt thời gian nạp từ cấp thấp hơn."
   },
   {
     "id": 5,
-    "shortTitle": "5. Dạng 5: Phân trang & Phân đoạn",
-    "title": "Dạng 5: Dịch địa chỉ Phân trang (Paging) & Phân đoạn (Segmentation)",
-    "sections": [
-      {
-        "heading": "5.1. Phân trang nhanh (Page size = 4KB = 2¹² byte)",
-        "bullets": [
-          {
-            "key": "Cách tách Hexa nhanh:",
-            "text": "Offset d chiếm 12 bit = 3 ký tự Hexa cuối; Page number p chiếm các ký tự Hexa đầu."
-          },
-          {
-            "key": "Ví dụ (0x28F0):",
-            "text": "Tách p = 0x2, d = 0x8F0. Tra bảng trang: p = 2 → f = 8. Ghép [f | d] → ĐCVL = 0x88F0."
-          }
-        ]
-      },
-      {
-        "heading": "5.2. Phân trang đầy đủ (Page size ≠ 4KB, ví dụ 1 KiB / 2 KiB)",
-        "bullets": [
-          {
-            "key": "Bước 1 – Số trang cần dùng:",
-            "text": "Số trang = làm tròn lên (Dung lượng tiến trình / Kích thước trang S). Cấp khung theo đúng thứ tự khung trống đề cho (thiếu khung → cấp phát thất bại)."
-          },
-          {
-            "key": "Bước 2 – Đổi địa chỉ:",
-            "text": "Đổi Hexa → thập phân (A). Tính p = A div S, d = A mod S. Tra bảng lấy khung f → ĐCVL = f × S + d rồi đổi ngược ra Hexa."
-          },
-          {
-            "key": "Bước 3 – Phân mảnh nội & bộ nhớ trống:",
-            "text": "Phân mảnh nội = (Số trang × S) − Dung lượng thực. Bộ nhớ trống = Số khung còn lại × S."
-          }
-        ]
-      },
-      {
-        "heading": "5.3. Phân đoạn (Segmentation)",
-        "bullets": [
-          {
-            "key": "Quy trình 2 bước:",
-            "text": "Tách địa chỉ logic thành Segment (S) và Offset (d) (thường d = 12 bit = 3 ký tự Hexa cuối). Tra bảng lấy Base và Limit. Nếu d < Limit → Hợp lệ, tính ĐCVL = Base + d; ngược lại → lỗi tràn đoạn."
-          }
-        ]
-      }
-    ]
+    "numLabel": "Câu 5",
+    "topic": "arch",
+    "topicName": "Kiến trúc, Bus & Pipeline",
+    "question": "Liệt kê 3 thành phần chính của CPU?",
+    "hint": "Điều khiển, tính toán, lưu tạm.",
+    "answer": "CU (Control Unit), ALU (Arithmetic Logic Unit), Register (Thanh ghi).",
+    "explanation": "CU giải mã lệnh và điều phối; ALU thực hiện phép toán số học & logic; Register lưu trữ tạm thời tốc độ cao ngay trong CPU."
   },
   {
     "id": 6,
-    "shortTitle": "6. Lời giải 11 bài Tự luận",
-    "title": "Phần III: Đáp án chi tiết 11 bài Tự luận (Review CR 250)",
-    "sections": [
-      {
-        "heading": "Câu 1 – 3: Lập lịch CPU",
-        "bullets": [
-          {
-            "key": "Câu 1 – SRTF (P1..P5):",
-            "text": "Gantt: |P1(0-2)|P2(2-7)|P3(7-8)|P4(8-9)|P3(9-11)|P1(11-17)|P5(17-21)|. Avg TAT = (17+5+7+1+8)/5 = 7.6 | Avg WT = (9+0+4+0+4)/5 = 3.4."
-          },
-          {
-            "key": "Câu 2 – Priority Preemptive (P1..P4):",
-            "text": "Gantt: |P1(0-1)|P2(1-5)|P1(5-12)|P4(12-17)|P3(17-26)|. Avg TAT = (12+4+24+14)/4 = 13.5 | Avg WT = (4+0+15+9)/4 = 7."
-          },
-          {
-            "key": "Câu 3 – Round Robin (q = 4):",
-            "text": "Gantt: |P1(0-8)|P2(8-12)|P3(12-16)|P4(16-19)|P2(19-20)|P3(20-22)|. Avg TAT = (8+16+14+9)/4 = 11.75 | Avg WT = (0+11+8+6)/4 = 6.25."
-          }
-        ]
-      },
-      {
-        "heading": "Câu 4: Thuật toán Banker",
-        "bullets": [
-          {
-            "key": "Ma trận Need:",
-            "text": "P0=(3,2,3), P1=(3,2,1), P2=(3,3,2), P3=(4,3,3), P4=(6,3,3) với Available = (3,2,1)."
-          },
-          {
-            "key": "Chuỗi an toàn:",
-            "text": "Hệ thống AN TOÀN. Chuỗi an toàn tìm được: <P1, P2, P0, P3, P4> (Work cuối = 15,8,9)."
-          },
-          {
-            "key": "Yêu cầu P2=(1,0,1):",
-            "text": "Thỏa Need và Available nhưng sau tạm cấp phát Available' = (2,2,0), không tiến trình nào thỏa Need ≤ Work → KHÔNG ĐÁP ỨNG NGAY."
-          }
-        ]
-      },
-      {
-        "heading": "Câu 5 – 7: Thay thế trang (15 tham chiếu, 3 khung)",
-        "intro": "Dãy: 6, 2, 3, 1, 2, 4, 2, 5, 3, 2, 5, 1, 2, 3, 4",
-        "bullets": [
-          {
-            "key": "Câu 5 – FIFO:",
-            "text": "Page Fault = 11 (73.33%) | Page Hit = 4 (26.67%)."
-          },
-          {
-            "key": "Câu 6 – LRU:",
-            "text": "Page Fault = 10 (66.67%) | Page Hit = 5 (33.33%)."
-          },
-          {
-            "key": "Câu 7 – OPT:",
-            "text": "Page Fault = 8 (53.33%) | Page Hit = 7 (46.67%)."
-          }
-        ]
-      },
-      {
-        "heading": "Câu 8 – 11: Bộ nhớ, Phân trang & Phân đoạn",
-        "bullets": [
-          {
-            "key": "Câu 8 – First-fit vs Best-fit:",
-            "text": "First-fit cấp phát được 6/6 tiến trình (dư 540KB); Best-fit chỉ được 5/6 (P6 bị từ chối dù tổng trống còn 770KB do phân mảnh ngoài)."
-          },
-          {
-            "key": "Câu 9 – Phân trang 4KB (0x28F0):",
-            "text": "p = 0x2, d = 0x8F0 → Page 2 ánh xạ Frame 8 → Địa chỉ vật lý = 0x88F0."
-          },
-          {
-            "key": "Câu 10 – Phân đoạn (0x2A40):",
-            "text": "Seg = 0x2, d = 0xA40 < Limit 0x0B00 (hợp lệ) → ĐCVL = Base 0x5000 + 0xA40 = 0x5A40."
-          },
-          {
-            "key": "Câu 11 – Phân trang 2 KiB:",
-            "text": "P1 (3 trang: 1,3,6), P2 (4 trang: 9,12,15,18), P3 thất bại (chỉ còn 2 khung 22,26 = 4.096B). P1: 0x115A → 0x315A | P2: 0x0A34 → 0x6234. Tổng phân mảnh nội = 2.036 byte."
-          }
-        ]
-      }
-    ]
+    "numLabel": "Câu 6",
+    "topic": "arch",
+    "topicName": "Kiến trúc, Bus & Pipeline",
+    "question": "Hai thành phần cơ bản của một lệnh máy là gì?",
+    "hint": "Mã lệnh và toán hạng.",
+    "answer": "Opcode (Mã lệnh) và Operand (Toán hạng).",
+    "explanation": "Opcode cho biết phép toán cần làm; Operand chỉ ra dữ liệu hoặc địa chỉ/thanh ghi chứa dữ liệu."
   },
   {
     "id": 7,
-    "shortTitle": "7. Câu hỏi ngắn (1–41)",
-    "title": "Phần II: Tổng hợp đáp án Câu hỏi ngắn (Câu 1 – 41)",
-    "sections": [
-      {
-        "heading": "7.1. Kiến trúc, Bus, CPU & Pipeline (Câu 1 – 10)",
-        "bullets": [
-          {
-            "key": "Câu 1 (5 giai đoạn chu kỳ Bus):",
-            "text": "Bus Request → Bus Grant → Address Transfer → Data Transfer → Bus Release."
-          },
-          {
-            "key": "Câu 2 (Bus theo vai trò):",
-            "text": "Address Bus (địa chỉ), Data Bus (dữ liệu), Control Bus (điều khiển)."
-          },
-          {
-            "key": "Câu 3 (Bus theo vị trí/phạm vi):",
-            "text": "Internal Bus (nội bộ), System Bus (hệ thống), Expansion Bus (mở rộng)."
-          },
-          {
-            "key": "Câu 4 (Công thức AMAT):",
-            "text": "AMAT = Hit Time + Miss Rate × Miss Penalty."
-          },
-          {
-            "key": "Câu 5 (3 thành phần chính CPU):",
-            "text": "CU (Control Unit), ALU (Arithmetic Logic Unit), Register (Thanh ghi)."
-          },
-          {
-            "key": "Câu 6 (2 thành phần lệnh máy):",
-            "text": "Opcode (Mã lệnh) và Operand (Toán hạng)."
-          },
-          {
-            "key": "Câu 7 (Chu kỳ lệnh cơ bản):",
-            "text": "FETCH → DECODE → EXECUTE → FETCH."
-          },
-          {
-            "key": "Câu 8 (Pipeline 5 tầng):",
-            "text": "IF, ID, EX, MEM, WB (Write Back)."
-          },
-          {
-            "key": "Câu 9 (Speedup 300 lệnh, 5 tầng):",
-            "text": "Speedup = (300 × 5) / (5 + 299) = 1500 / 304 ≈ 4.93."
-          },
-          {
-            "key": "Câu 10 (3 xung đột Pipeline):",
-            "text": "Data Hazard, Structural Hazard, Control Hazard."
-          }
+    "numLabel": "Câu 7",
+    "topic": "arch",
+    "topicName": "Kiến trúc, Bus & Pipeline",
+    "question": "Vẽ / nêu sơ đồ 3 bước cơ bản của chu kỳ lệnh CPU?",
+    "hint": "Chu trình lặp khép kín 3 giai đoạn.",
+    "answer": "FETCH (Lấy lệnh) → DECODE (Giải mã) → EXECUTE (Thực thi) → lặp lại FETCH.",
+    "explanation": "CPU lặp liên tục chu trình này cho đến khi gặp lệnh dừng hoặc tắt nguồn.",
+    "diagramType": "cycle"
+  },
+  {
+    "id": 8,
+    "numLabel": "Câu 8",
+    "topic": "arch",
+    "topicName": "Kiến trúc, Bus & Pipeline",
+    "question": "Mô hình Pipeline 5 tầng cơ bản gồm những tầng nào?",
+    "hint": "5 ký hiệu tiếng Anh viết tắt.",
+    "answer": "IF (Instruction Fetch) → ID (Instruction Decode) → EX (Execute) → MEM (Memory Access) → WB (Write Back).",
+    "explanation": "Pipeline cho phép gối đầu 5 lệnh ở 5 tầng khác nhau trong cùng 1 chu kỳ, giúp tăng thông lượng (throughput)."
+  },
+  {
+    "id": 9,
+    "numLabel": "Câu 9",
+    "topic": "arch",
+    "topicName": "Kiến trúc, Bus & Pipeline",
+    "question": "Một máy tính chạy 300 lệnh với pipeline 5 tầng. Hãy tính độ tăng tốc (Speedup) lý tưởng?",
+    "hint": "Speedup = (n × k) / (k + n − 1).",
+    "answer": "Speedup = (300 × 5) / (5 + 300 − 1) = 1500 / 304 ≈ 4.93 lần.",
+    "explanation": "Không pipeline cần 300 × 5 = 1500 chu kỳ. Có pipeline 5 tầng cần 5 + (300 − 1) = 304 chu kỳ."
+  },
+  {
+    "id": 10,
+    "numLabel": "Câu 10",
+    "topic": "arch",
+    "topicName": "Kiến trúc, Bus & Pipeline",
+    "question": "Liệt kê 3 loại xung đột (Hazard) trong Pipeline?",
+    "hint": "Dữ liệu, cấu trúc, điều khiển.",
+    "answer": "Data Hazard (xung đột dữ liệu), Structural Hazard (xung đột cấu trúc), Control Hazard (xung đột điều khiển).",
+    "explanation": "Data: lệnh sau cần kết quả lệnh trước chưa ghi xong; Structural: tranh chấp phần cứng; Control: lệnh rẽ nhánh làm đổi hướng nạp lệnh."
+  },
+  {
+    "id": 11,
+    "numLabel": "Câu 11",
+    "topic": "os",
+    "topicName": "HĐH, Ngắt & Tiến trình",
+    "question": "Shell trong hệ điều hành có những loại chính nào?",
+    "hint": "2 dạng giao diện người dùng.",
+    "answer": "CLI (Command Line Interface – dòng lệnh) và GUI (Graphical User Interface – đồ họa).",
+    "explanation": "Shell là lớp trung gian nhận yêu cầu từ người dùng và chuyển tiếp xuống Kernel thực thi."
+  },
+  {
+    "id": 12,
+    "numLabel": "Câu 12",
+    "topic": "os",
+    "topicName": "HĐH, Ngắt & Tiến trình",
+    "question": "Nêu 4 vai trò chính của hệ điều hành?",
+    "hint": "Tài nguyên, máy ảo, điều phối, bảo vệ.",
+    "answer": "1. Quản lý tài nguyên | 2. Cung cấp máy tính ảo (trừu tượng hóa phần cứng) | 3. Điều phối tiến trình | 4. Bảo vệ hệ thống.",
+    "explanation": "HĐH giúp phần mềm sử dụng phần cứng an toàn, công bằng và hiệu quả."
+  },
+  {
+    "id": 13,
+    "numLabel": "Câu 13",
+    "topic": "os",
+    "topicName": "HĐH, Ngắt & Tiến trình",
+    "question": "Nêu 5 bước trong quy trình xử lý ngắt (Interrupt)?",
+    "hint": "Nhận → Lưu → Tra → Chạy → Khôi phục.",
+    "answer": "1. Nhận yêu cầu ngắt → 2. Lưu ngữ cảnh → 3. Tra bảng vector ngắt tìm ISR → 4. Thực thi ISR → 5. Khôi phục ngữ cảnh.",
+    "explanation": "Lưu ngữ cảnh giúp CPU quay lại đúng vị trí và trạng thái thanh ghi của chương trình cũ sau khi xử lý ngắt xong."
+  },
+  {
+    "id": 14,
+    "numLabel": "Câu 14",
+    "topic": "os",
+    "topicName": "HĐH, Ngắt & Tiến trình",
+    "question": "Dựa vào nguồn phát sinh, ngắt được chia thành 2 loại nào?",
+    "hint": "Cứng và mềm.",
+    "answer": "Ngắt cứng (Hardware Interrupt) và Ngắt mềm (Software Interrupt).",
+    "explanation": "Ngắt cứng từ thiết bị ngoại vi/timer (bất đồng bộ); ngắt mềm do chương trình gọi lệnh đặc biệt như INT/syscall."
+  },
+  {
+    "id": 15,
+    "numLabel": "Câu 15",
+    "topic": "os",
+    "topicName": "HĐH, Ngắt & Tiến trình",
+    "question": "Điểm khác nhau lớn nhất giữa Maskable Interrupt và Non-Maskable Interrupt (NMI)?",
+    "hint": "Khả năng tạm che / vô hiệu hóa.",
+    "answer": "Maskable Interrupt có thể tạm vô hiệu hóa bởi CPU (bằng lệnh CLI); NMI không thể bị vô hiệu hóa.",
+    "explanation": "NMI thường dùng cho sự cố phần cứng nghiêm trọng cần xử lý ngay lập tức."
+  },
+  {
+    "id": 16,
+    "numLabel": "Câu 16",
+    "topic": "os",
+    "topicName": "HĐH, Ngắt & Tiến trình",
+    "question": "Phân biệt giữa Chương trình (Program) và Tiến trình (Process)?",
+    "hint": "Tĩnh vs Động.",
+    "answer": "Program là tập lệnh tĩnh lưu trên đĩa (chưa chạy). Process là chương trình đang thực thi (động, có PID và tài nguyên riêng).",
+    "explanation": "Một Program có thể sinh ra nhiều Process độc lập khi mở nhiều lần."
+  },
+  {
+    "id": 17,
+    "numLabel": "Câu 17",
+    "topic": "os",
+    "topicName": "HĐH, Ngắt & Tiến trình",
+    "question": "Trong Unix/Linux, khi gọi fork() thành công, tiến trình cha nhận giá trị trả về là gì?",
+    "hint": "Số định danh của tiến trình mới.",
+    "answer": "PID của tiến trình con (số nguyên dương > 0).",
+    "explanation": "Nhờ nhận PID con, tiến trình cha có thể quản lý hoặc gọi wait() để chờ con kết thúc."
+  },
+  {
+    "id": 18,
+    "numLabel": "Câu 18",
+    "topic": "os",
+    "topicName": "HĐH, Ngắt & Tiến trình",
+    "question": "Trong Unix/Linux, khi gọi fork() thành công, tiến trình con nhận giá trị trả về là gì?",
+    "hint": "Giá trị đặc biệt để nhận biết mình là con.",
+    "answer": "0.",
+    "explanation": "Khi thấy fork() trả về 0, mã lệnh biết mình đang chạy trong tiến trình con."
+  },
+  {
+    "id": 19,
+    "numLabel": "Câu 19",
+    "topic": "os",
+    "topicName": "HĐH, Ngắt & Tiến trình",
+    "question": "Trong Unix/Linux, nếu gọi fork() tạo tiến trình thất bại thì trả về giá trị gì?",
+    "hint": "Giá trị âm.",
+    "answer": "-1.",
+    "explanation": "Giá trị âm báo lỗi (ví dụ hết bộ nhớ hoặc vượt giới hạn số tiến trình)."
+  },
+  {
+    "id": 20,
+    "numLabel": "Câu 20",
+    "topic": "os",
+    "topicName": "HĐH, Ngắt & Tiến trình",
+    "question": "Lời gọi hệ thống dùng để tạo tiến trình mới trong Windows là gì?",
+    "hint": "Tương đương fork() + exec().",
+    "answer": "CreateProcess().",
+    "explanation": "Windows gộp cả việc tạo tiến trình và nạp chương trình vào một hàm API duy nhất."
+  },
+  {
+    "id": 21,
+    "numLabel": "Câu 22",
+    "topic": "os",
+    "topicName": "HĐH, Ngắt & Tiến trình",
+    "question": "Trong một Process đa luồng, các Thread chia sẻ những thành phần nào với nhau? (Tài liệu gốc đánh số Câu 22)",
+    "hint": "3 vùng nhớ dùng chung.",
+    "answer": "Code (Text), Data, Heap (và các tài nguyên mở của process).",
+    "explanation": "Mỗi thread chỉ giữ riêng Stack, thanh ghi và Program Counter (PC)."
+  },
+  {
+    "id": 22,
+    "numLabel": "Câu 23",
+    "topic": "os",
+    "topicName": "HĐH, Ngắt & Tiến trình",
+    "question": "Liệt kê 5 trạng thái cơ bản của một tiến trình?",
+    "hint": "New → ... → Terminated.",
+    "answer": "New, Ready, Running, Waiting (Blocked), Terminated.",
+    "explanation": "Tiến trình chuyển qua lại giữa Ready/Running/Waiting do lập lịch CPU hoặc chờ I/O."
+  },
+  {
+    "id": 23,
+    "numLabel": "Câu 24",
+    "topic": "os",
+    "topicName": "HĐH, Ngắt & Tiến trình",
+    "question": "Trong lập lịch Round Robin, nếu Time Quantum quá lớn thì điều gì sẽ xảy ra?",
+    "hint": "Trở thành thuật toán nào?",
+    "answer": "Round Robin sẽ trở thành thuật toán FCFS (First-Come, First-Served).",
+    "explanation": "Mọi tiến trình đều chạy xong trước khi hết quantum nên ai đến trước chạy hết trước."
+  },
+  {
+    "id": 24,
+    "numLabel": "Câu 25",
+    "topic": "os",
+    "topicName": "HĐH, Ngắt & Tiến trình",
+    "question": "Liệt kê 4 điều kiện cần để xảy ra bế tắc (Deadlock)?",
+    "hint": "4 điều kiện Coffman.",
+    "answer": "1. Loại trừ tương hỗ (Mutual Exclusion) | 2. Giữ và chờ (Hold and Wait) | 3. Không chiếm đoạt (No Preemption) | 4. Chờ đợi vòng tròn (Circular Wait).",
+    "explanation": "Deadlock chỉ xảy ra khi cả 4 điều kiện đồng thời thỏa mãn."
+  },
+  {
+    "id": 25,
+    "numLabel": "Câu 26",
+    "topic": "os",
+    "topicName": "HĐH, Ngắt & Tiến trình",
+    "question": "Nêu 4 chiến lược xử lý bế tắc (Deadlock)?",
+    "hint": "Ngăn, tránh, phát hiện, phớt lờ.",
+    "answer": "1. Ngăn chặn (Prevention) | 2. Tránh (Avoidance – ví dụ Banker) | 3. Phát hiện & xử lý (Detection & Recovery) | 4. Phớt lờ (Ignore).",
+    "explanation": "Đa số HĐH phổ thông dùng chiến lược phớt lờ (Ostrich Algorithm) vì deadlock hiếm xảy ra."
+  },
+  {
+    "id": 26,
+    "numLabel": "Câu 27",
+    "topic": "mem",
+    "topicName": "Bộ nhớ, Phân trang & Phân đoạn",
+    "question": "Liệt kê các thuật toán cấp phát thường dùng trong phân vùng bộ nhớ?",
+    "hint": "4 thuật toán Fit.",
+    "answer": "First Fit, Best Fit, Worst Fit, Next Fit.",
+    "explanation": "First-fit nhanh nhất; Best-fit tìm lỗ vừa nhất nhưng dễ tạo mảnh vụn nhỏ gây phân mảnh ngoài."
+  },
+  {
+    "id": 27,
+    "numLabel": "Câu 28",
+    "topic": "mem",
+    "topicName": "Bộ nhớ, Phân trang & Phân đoạn",
+    "question": "Vì sao trong kỹ thuật phân trang, kích thước trang thường là lũy thừa của 2?",
+    "hint": "Liên quan biểu diễn nhị phân.",
+    "answer": "Vì địa chỉ bộ nhớ là nhị phân; kích thước lũy thừa của 2 giúp tách số hiệu trang (p) và độ dời (offset) bằng cách cắt bit nhanh chóng, đơn giản.",
+    "explanation": "Không cần thực hiện phép chia/modulo tốn thời gian bằng phần cứng."
+  },
+  {
+    "id": 28,
+    "numLabel": "Câu 29",
+    "topic": "mem",
+    "topicName": "Bộ nhớ, Phân trang & Phân đoạn",
+    "question": "Vì sao HĐH 32-bit chỉ nhận tối đa khoảng 4GB dù RAM thực tế lớn hơn?",
+    "hint": "Giới hạn không gian địa chỉ 2^32.",
+    "answer": "Vì HĐH 32-bit chỉ có thể đánh địa chỉ tối đa 2³² byte = 4.294.967.296 byte ≈ 4 GB.",
+    "explanation": "Mỗi bit địa chỉ nhân đôi số byte có thể quản lý."
+  },
+  {
+    "id": 29,
+    "numLabel": "Câu 30",
+    "topic": "mem",
+    "topicName": "Bộ nhớ, Phân trang & Phân đoạn",
+    "question": "Viết công thức tính thời gian truy cập bộ nhớ hiệu dụng (EAT) khi có lỗi trang?",
+    "hint": "Có p, MA và pF.",
+    "answer": "EAT = (1 − p) × MA + p × pF",
+    "explanation": "p: tỷ lệ lỗi trang; MA: thời gian truy cập bộ nhớ thường; pF: thời gian xử lý lỗi trang (page fault time)."
+  },
+  {
+    "id": 30,
+    "numLabel": "Câu 31",
+    "topic": "mem",
+    "topicName": "Bộ nhớ, Phân trang & Phân đoạn",
+    "question": "Liệt kê 3 loại lỗi trang (Page Fault)?",
+    "hint": "Nhẹ, nặng, không hợp lệ.",
+    "answer": "Lỗi nhẹ (Minor fault), Lỗi nặng (Major fault), Lỗi không hợp lệ (Invalid fault).",
+    "explanation": "Minor: trang đã có trong RAM nhưng chưa nối bảng trang; Major: phải nạp từ đĩa; Invalid: truy cập vùng cấm/chưa cấp."
+  },
+  {
+    "id": 31,
+    "numLabel": "Câu 32",
+    "topic": "mem",
+    "topicName": "Bộ nhớ, Phân trang & Phân đoạn",
+    "question": "Thrashing là gì trong quản lý bộ nhớ?",
+    "hint": "Tình trạng hoán đổi trang quá mức.",
+    "answer": "Thrashing là hiện tượng hệ thống dành quá nhiều thời gian hoán đổi trang giữa RAM và bộ nhớ phụ khiến hiệu suất xử lý giảm mạnh.",
+    "explanation": "Xảy ra khi tổng tập trang làm việc của các tiến trình vượt quá dung lượng RAM vật lý."
+  },
+  {
+    "id": 32,
+    "numLabel": "Câu 33",
+    "topic": "fsio",
+    "topicName": "Tệp, I/O & Tính toán nhanh",
+    "question": "Liệt kê 4 kiểu cấu trúc thư mục cơ bản?",
+    "hint": "Đơn cấp, hai cấp, cây, đồ thị.",
+    "answer": "Đơn cấp (Single-level), Hai cấp (Two-level), Dạng cây (Tree-structured), Đồ thị không chu trình (Acyclic graph).",
+    "explanation": "Cấu trúc cây là phổ biến nhất trên Windows, Linux, macOS."
+  },
+  {
+    "id": 33,
+    "numLabel": "Câu 34",
+    "topic": "fsio",
+    "topicName": "Tệp, I/O & Tính toán nhanh",
+    "question": "Hệ điều hành có những kiểu quản lý không gian trống trên đĩa nào?",
+    "hint": "2 phương pháp cơ bản.",
+    "answer": "Bản đồ bit (Bit map) và Danh sách liên kết (Linked List).",
+    "explanation": "Bit map dùng 1 bit/block (0: bận, 1: trống); Linked List nối các block trống lại với nhau."
+  },
+  {
+    "id": 34,
+    "numLabel": "Câu 35",
+    "topic": "fsio",
+    "topicName": "Tệp, I/O & Tính toán nhanh",
+    "question": "Cấp phát chỉ mục (index), block 4KB, con trỏ 4 Byte. Kích thước tối đa của 1 tệp là bao nhiêu?",
+    "hint": "Tính số con trỏ trong 1 block chỉ mục.",
+    "answer": "4 MB.",
+    "explanation": "Số con trỏ = 4096 B / 4 B = 1024 con trỏ. Dung lượng tối đa = 1024 × 4 KB = 4096 KB = 4 MB."
+  },
+  {
+    "id": 35,
+    "numLabel": "Câu 36a",
+    "topic": "fsio",
+    "topicName": "Tệp, I/O & Tính toán nhanh",
+    "question": "Liệt kê 3 phương pháp truyền dữ liệu I/O cơ bản?",
+    "hint": "PIO, ngắt, truy cập trực tiếp.",
+    "answer": "PIO (Programmed I/O), Interrupt-driven I/O, DMA (Direct Memory Access).",
+    "explanation": "DMA nhanh nhất cho khối dữ liệu lớn vì truyền trực tiếp giữa thiết bị và RAM không cần CPU đứng chờ."
+  },
+  {
+    "id": 36,
+    "numLabel": "Câu 36b",
+    "topic": "os",
+    "topicName": "HĐH, Ngắt & Tiến trình",
+    "question": "Liệt kê các thành phần chính của Hệ điều hành?",
+    "hint": "Nhân, shell, lớp quản lý, UI.",
+    "answer": "Kernel, Shell, các lớp quản lý (tiến trình, bộ nhớ, tập tin, thiết bị I/O) và Giao diện người dùng (UI).",
+    "explanation": "Kernel giữ quyền điều phối lõi ở chế độ nhân; Shell và UI giao tiếp với người dùng."
+  },
+  {
+    "id": 37,
+    "numLabel": "Câu 37",
+    "topic": "mem",
+    "topicName": "Bộ nhớ, Phân trang & Phân đoạn",
+    "question": "Địa chỉ logic 16-bit: 0x0A53. Page size 4KB. Bảng trang: PTE[0]→3, PTE[1]→5, PTE[2]→1, PTE[3]→4. Tìm địa chỉ vật lý?",
+    "hint": "4KB = 12 bit offset = 3 số Hexa cuối.",
+    "answer": "0x3A53.",
+    "explanation": "Tách 0x0A53 → p = 0x0, d = 0xA53. Tra PTE[0] → Frame f = 3. Ghép [f | d] = 0x3A53."
+  },
+  {
+    "id": 38,
+    "numLabel": "Câu 38",
+    "topic": "mem",
+    "topicName": "Bộ nhớ, Phân trang & Phân đoạn",
+    "question": "Phân đoạn, offset 12 bit. Địa chỉ logic 0x1500. Segment 1 có Base=0x2000, Limit=0x0600. Kiểm tra hợp lệ & tính địa chỉ vật lý?",
+    "hint": "Kiểm tra Offset < Limit rồi lấy Base + Offset.",
+    "answer": "Hợp lệ → Địa chỉ vật lý = 0x2500.",
+    "explanation": "Tách 0x1500 → S = 1, Offset = 0x500. Vì 0x500 < 0x0600 (hợp lệ) ⇒ ĐCVL = 0x2000 + 0x500 = 0x2500."
+  },
+  {
+    "id": 39,
+    "numLabel": "Câu 39",
+    "topic": "os",
+    "topicName": "HĐH, Ngắt & Tiến trình",
+    "question": "Liệt kê các tiêu chí đánh giá thuật toán lập lịch CPU?",
+    "hint": "Chia 2 hướng: người dùng và hệ thống.",
+    "answer": "Hướng người dùng: RT, WT, TAT. Hướng hệ thống: mức sử dụng CPU, Throughput, tính công bằng, tránh starvation.",
+    "explanation": "Người dùng muốn phản hồi/chờ nhanh; hệ thống muốn CPU bận tối đa và hoàn tất nhiều tiến trình."
+  },
+  {
+    "id": 40,
+    "numLabel": "Câu 40",
+    "topic": "fsio",
+    "topicName": "Tệp, I/O & Tính toán nhanh",
+    "question": "Phân biệt Hard Link và Symbolic Link (Soft Link)?",
+    "hint": "So sánh inode, khi xóa file gốc, vượt phân vùng.",
+    "answer": "Hard Link: cùng inode, xóa gốc vẫn dùng được, không vượt phân vùng. Symbolic Link: khác inode, trỏ đường dẫn, xóa gốc hỏng link, vượt được phân vùng.",
+    "explanation": "Hard Link là thêm tên thứ 2 cho cùng dữ liệu; Soft Link giống shortcut trỏ tới tên đường dẫn."
+  },
+  {
+    "id": 41,
+    "numLabel": "Câu 41",
+    "topic": "fsio",
+    "topicName": "Tệp, I/O & Tính toán nhanh",
+    "question": "Hit time = 1ns, Hit Ratio = 95%, Miss Penalty = 60ns. Tính thời gian truy cập bộ nhớ trung bình (AMAT)?",
+    "hint": "Miss Rate = 1 − 0.95 = 0.05.",
+    "answer": "4 ns.",
+    "explanation": "AMAT = 1 + (1 − 0.95) × 60 = 1 + 0.05 × 60 = 1 + 3 = 4 ns."
+  }
+];
+
+// ==================== TỰ LUẬN (5 DẠNG TINH GIẢN + LÀM THỬ) ====================
+const ESSAY_GUIDES_DATA = [
+  {
+    "id": "cpu",
+    "num": "DẠNG 1",
+    "shortTitle": "1. Lập lịch CPU",
+    "title": "Lập lịch CPU (SRTF, Priority Preemptive, Round Robin)",
+    "formulas": [
+      "TAT = CT − AT",
+      "WT = TAT − BT",
+      "Avg = Tổng / n"
+    ],
+    "diagramKey": "cpu",
+    "diagramCaption": "Minh họa Gantt Chart SRTF (Câu 1): gộp đoạn chạy liên tục, mốc cuối = ΣBT = 21.",
+    "steps": [
+      "Lập bảng theo dõi các mốc t (khi có tiến trình mới đến hoặc chạy xong/hết q), ghi kèm BT còn lại.",
+      "Vẽ biểu đồ Gantt: gộp các khoảng liên tục cùng tiến trình thành 1 ô.",
+      "Lấy mốc kết thúc cuối cùng trên Gantt làm CT → tính TAT, WT và trung bình."
+    ],
+    "table": {
+      "headers": [
+        "Thuật toán",
+        "Quy tắc chọn",
+        "Lưu ý / Bẫy"
+      ],
+      "rows": [
+        [
+          "SRTF",
+          "BT còn lại nhỏ nhất (cướp CPU ngay)",
+          "Trừ thời gian đã chạy trước khi so sánh"
+        ],
+        [
+          "Priority Preemptive",
+          "Ưu tiên cao nhất (số nhỏ = cao hơn)",
+          "Bằng nhau ưu tiên đến trước"
+        ],
+        [
+          "Round Robin (RR)",
+          "Vòng tròn mỗi lượt tối đa q",
+          "Hết q vào hàng đợi TRƯỚC tiến trình mới đến cùng mốc"
         ]
-      },
-      {
-        "heading": "7.2. Hệ điều hành, Ngắt & Tiến trình (Câu 11 – 26)",
-        "bullets": [
-          {
-            "key": "Câu 11 (2 loại Shell):",
-            "text": "CLI (dòng lệnh) và GUI (đồ họa)."
-          },
-          {
-            "key": "Câu 12 (4 vai trò chính HĐH):",
-            "text": "Quản lý tài nguyên, cung cấp máy tính ảo, điều phối, bảo vệ hệ thống."
-          },
-          {
-            "key": "Câu 13 (5 bước xử lý ngắt):",
-            "text": "Nhận yêu cầu → Lưu ngữ cảnh → Tra vector tìm ISR → Thực thi ISR → Khôi phục ngữ cảnh."
-          },
-          {
-            "key": "Câu 14 (2 loại ngắt theo nguồn):",
-            "text": "Ngắt cứng (Hardware Interrupt) và Ngắt mềm (Software Interrupt)."
-          },
-          {
-            "key": "Câu 15 (Maskable vs NMI):",
-            "text": "Maskable có thể tạm vô hiệu hóa bằng lệnh CLI; NMI không thể vô hiệu hóa."
-          },
-          {
-            "key": "Câu 16 (Program vs Process):",
-            "text": "Program là tập lệnh tĩnh trên đĩa; Process là chương trình đang thực thi (động, có tài nguyên riêng)."
-          },
-          {
-            "key": "Câu 17–19 (Giá trị trả về fork()):",
-            "text": "Cha nhận PID con (17) | Con nhận 0 (18) | Thất bại trả về -1 (19)."
-          },
-          {
-            "key": "Câu 20 (Tạo process trên Windows):",
-            "text": "CreateProcess()."
-          },
-          {
-            "key": "Câu 22 (Thread chia sẻ):",
-            "text": "Code (Text), Data, Heap và tài nguyên mở của process."
-          },
-          {
-            "key": "Câu 23 (5 trạng thái tiến trình):",
-            "text": "New, Ready, Running, Waiting, Terminated."
-          },
-          {
-            "key": "Câu 24 (RR khi quantum quá lớn):",
-            "text": "Trở thành thuật toán FCFS."
-          },
-          {
-            "key": "Câu 25 (4 điều kiện Deadlock):",
-            "text": "Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait."
-          },
-          {
-            "key": "Câu 26 (4 chiến lược Deadlock):",
-            "text": "Prevention, Avoidance, Detection & Recovery, Ignore."
-          }
+      ]
+    },
+    "tip": "Mốc cuối Gantt luôn bằng tổng BT (nếu CPU không rảnh). Mọi WT phải ≥ 0.",
+    "practice": {
+      "prompt": "Thử làm nhanh (Round Robin, q = 4): P1(AT=0, BT=8), P2(AT=4, BT=5), P3(AT=8, BT=6), P4(AT=10, BT=3). Quy tắc: hết q vào hàng đợi trước tiến trình mới đến. Hãy viết biểu đồ Gantt và tính Avg TAT, Avg WT.",
+      "answer": "Gantt: | P1(0-8) | P2(8-12) | P3(12-16) | P4(16-19) | P2(19-20) | P3(20-22) |",
+      "steps": [
+        "CT: P1=8, P2=20, P3=22, P4=19",
+        "TAT = CT−AT: P1=8, P2=16, P3=14, P4=9 ⇒ Avg TAT = 47/4 = 11.75",
+        "WT = TAT−BT: P1=0, P2=11, P3=8, P4=6 ⇒ Avg WT = 25/4 = 6.25"
+      ]
+    }
+  },
+  {
+    "id": "banker",
+    "num": "DẠNG 2",
+    "shortTitle": "2. Thuật toán Banker",
+    "title": "Thuật toán Banker (Tránh bế tắc Deadlock)",
+    "formulas": [
+      "Need = Max − Allocation",
+      "Available = Total − ΣAllocation"
+    ],
+    "diagramKey": "banker",
+    "diagramCaption": "Quy trình 2 bước xét yêu cầu Request[i] mới và kiểm tra trạng thái an toàn.",
+    "steps": [
+      "Tính ma trận Need = Max − Allocation (từng hàng, từng cột R1, R2, R3).",
+      "Kiểm tra an toàn: Work = Available. Tìm Pi chưa xong thỏa Need[i] ≤ Work → Work += Allocation[i], ghi Pi vào chuỗi.",
+      "Xét Request[i] mới: kiểm tra Req ≤ Need và Req ≤ Available → tạm cấp phát → chạy lại kiểm tra an toàn."
+    ],
+    "table": null,
+    "tip": "Nếu chạy hết tất cả tiến trình, Work cuối cùng luôn bằng Total.",
+    "practice": {
+      "prompt": "Thử làm nhanh (Câu 4): Với Need: P0(3,2,3), P1(3,2,1), P2(3,3,2), P3(4,3,3), P4(6,3,3) và Alloc: P0(2,1,1), P1(2,1,1), P2(3,1,2), P3(3,2,2), P4(2,1,2). Available = (3,2,1). (1) Tìm chuỗi an toàn. (2) Nếu P2 xin thêm (1,0,1) có đáp ứng ngay không?",
+      "answer": "An toàn: <P1, P2, P0, P3, P4>. Yêu cầu P2=(1,0,1): KHÔNG đáp ứng ngay.",
+      "steps": [
+        "Lượt 1: P1(3,2,1≤3,2,1) → Work=(5,3,2)",
+        "Lượt 2: P2(3,3,2≤5,3,2) → Work=(8,4,4)",
+        "Lượt 3–5: P0→(10,5,5), P3→(13,7,7), P4→(15,8,9)",
+        "Xét Req P2=(1,0,1): tạm cấp phát Available'=(2,2,0) → không tiến trình nào thỏa Need ≤ Work ⇒ Không an toàn, phải chờ."
+      ]
+    }
+  },
+  {
+    "id": "page",
+    "num": "DẠNG 3",
+    "shortTitle": "3. Thay thế trang",
+    "title": "Thay thế trang (FIFO, LRU, OPT)",
+    "formulas": [
+      "Hit + Fault = Tổng tham chiếu",
+      "Hit Ratio = Hit / Tổng × 100%",
+      "Fault Rate = Fault / Tổng × 100%"
+    ],
+    "diagramKey": "page",
+    "diagramCaption": "Mẹo nhìn nhanh trên bảng: FIFO theo vòng tròn, LRU nhìn sang TRÁI, OPT nhìn sang PHẢI.",
+    "steps": [
+      "Lập bảng 3 dòng khung trang (F0, F1, F2) qua từng phần tử của chuỗi tham chiếu.",
+      "Nếu trang đã có trong khung → đánh dấu Hit (H), không thay đổi khung.",
+      "Nếu thiếu (Fault *): khung còn trống thì nạp vào; đầy rồi thì áp dụng quy tắc FIFO/LRU/OPT để chọn nạn nhân."
+    ],
+    "table": {
+      "headers": [
+        "Thuật toán",
+        "Trang bị đẩy ra",
+        "Cách nhìn nhanh"
+      ],
+      "rows": [
+        [
+          "FIFO",
+          "Vào sớm nhất (nằm lâu nhất)",
+          "Vòng tròn thứ tự nạp, bỏ qua Hit"
+        ],
+        [
+          "LRU",
+          "Lâu nhất chưa dùng lại",
+          "Nhìn ngược sang TRÁI, xa nhất thì đuổi"
+        ],
+        [
+          "OPT",
+          "Lâu nhất mới dùng lại trong tương lai",
+          "Nhìn sang PHẢI, xa nhất/hết dùng thì đuổi"
         ]
-      },
-      {
-        "heading": "7.3. Bộ nhớ, Tệp, I/O & Luyện tính nhanh (Câu 27 – 41)",
-        "bullets": [
-          {
-            "key": "Câu 27 (Thuật toán phân vùng):",
-            "text": "First Fit, Best Fit, Worst Fit, Next Fit."
-          },
-          {
-            "key": "Câu 28 (Kích thước trang lũy thừa 2):",
-            "text": "Vì địa chỉ biểu diễn nhị phân, giúp tách số hiệu trang và offset bằng bit nhanh, đơn giản."
-          },
-          {
-            "key": "Câu 29 (HĐH 32-bit giới hạn 4GB):",
-            "text": "Chỉ đánh địa chỉ tối đa 2³² byte = 4 GB."
-          },
-          {
-            "key": "Câu 30 (Công thức EAT):",
-            "text": "EAT = (1 − p) × MA + p × pF."
-          },
-          {
-            "key": "Câu 31 (3 loại Page Fault):",
-            "text": "Minor fault (nhẹ), Major fault (nặng), Invalid fault (không hợp lệ)."
-          },
-          {
-            "key": "Câu 32 (Thrashing):",
-            "text": "Hệ thống tốn quá nhiều thời gian hoán đổi trang giữa RAM và đĩa, hiệu suất giảm mạnh."
-          },
-          {
-            "key": "Câu 33 (4 cấu trúc thư mục):",
-            "text": "Single-level, Two-level, Tree-structured, Acyclic graph."
-          },
-          {
-            "key": "Câu 34 (Quản lý không gian trống):",
-            "text": "Bit map và Linked List."
-          },
-          {
-            "key": "Câu 35 (File tối đa - block 4KB, ptr 4B):",
-            "text": "(4096 / 4) × 4KB = 1024 × 4KB = 4 MB."
-          },
-          {
-            "key": "Câu 36 (I/O & Thành phần HĐH):",
-            "text": "3 phương pháp I/O: PIO, Interrupt-driven I/O, DMA. Thành phần HĐH: Kernel, Shell, các lớp quản lý, UI."
-          },
-          {
-            "key": "Câu 37 (Phân trang 0x0A53, 4KB):",
-            "text": "p = 0, d = 0xA53 → PTE[0]=3 ⇒ ĐCVL = 0x3A53."
-          },
-          {
-            "key": "Câu 38 (Phân đoạn 0x1500):",
-            "text": "S=1, d=0x500 < Limit 0x0600 (hợp lệ) → ĐCVL = 0x2000 + 0x500 = 0x2500."
-          },
-          {
-            "key": "Câu 39 (Tiêu chí lập lịch CPU):",
-            "text": "Người dùng: RT, WT, TAT. Hệ thống: CPU utilization, Throughput, công bằng, tránh starvation."
-          },
-          {
-            "key": "Câu 40 (Hard Link vs Symbolic Link):",
-            "text": "Hard Link: cùng inode, xóa gốc vẫn dùng, không vượt phân vùng. Symbolic Link: khác inode, trỏ đường dẫn, xóa gốc hỏng link, vượt phân vùng."
-          },
-          {
-            "key": "Câu 41 (Tính AMAT):",
-            "text": "AMAT = 1 + (1 − 0.95) × 60 = 4 ns."
-          }
-        ]
-      }
-    ]
+      ]
+    },
+    "tip": "Làm xong luôn cộng lại: Page Hit + Page Fault phải đúng bằng tổng số phần tử đề cho.",
+    "practice": {
+      "prompt": "Thử làm nhanh (3 khung F0, F1, F2): Chuỗi 6, 2, 3, 1, 2, 4, 2, 5, 3, 2, 5, 1, 2, 3, 4 (15 tham chiếu). Hãy tính số Page Fault, Page Hit và tỷ lệ cho cả 3 thuật toán FIFO, LRU, OPT.",
+      "answer": "FIFO: 11 Fault / 4 Hit | LRU: 10 Fault / 5 Hit | OPT: 8 Fault / 7 Hit.",
+      "steps": [
+        "FIFO: Fault = 11 (73.33%), Hit = 4 (26.67%)",
+        "LRU: Fault = 10 (66.67%), Hit = 5 (33.33%)",
+        "OPT: Fault = 8 (53.33%), Hit = 7 (46.67%)"
+      ]
+    }
+  },
+  {
+    "id": "mem",
+    "num": "DẠNG 4",
+    "shortTitle": "4. Cấp phát liên tục",
+    "title": "Cấp phát Bộ nhớ liên tục (First-fit, Best-fit)",
+    "formulas": [
+      "Phần còn dư = Kích thước vùng − Kích thước tiến trình"
+    ],
+    "diagramKey": "mem",
+    "diagramCaption": "So sánh nhanh 5 vùng trống ban đầu B1..B5 (Câu 8) giữa First-fit và Best-fit.",
+    "steps": [
+      "Ghi kích thước các vùng trống ban đầu B1, B2, ...",
+      "First-fit: duyệt từ đầu, gặp vùng trống ĐẦU TIÊN đủ chứa → cấp phát ngay & cập nhật dư.",
+      "Best-fit: quét HẾT danh sách, chọn vùng trống NHỎ NHẤT nhưng đủ chứa → cấp phát & cập nhật dư."
+    ],
+    "table": null,
+    "tip": "Luôn kiểm tra câu so sánh: số tiến trình thành công, tiến trình bị từ chối và nhận xét phân mảnh ngoài.",
+    "practice": {
+      "prompt": "Thử làm nhanh (Câu 8): Vùng trống: B1=390KB, B2=180KB, B3=610KB, B4=680KB, B5=650KB. Tiến trình: P1=210, P2=490, P3=430, P4=470, P5=140, P6=230 (KB). So sánh kết quả First-fit và Best-fit?",
+      "answer": "First-fit: 6/6 thành công (dư 540KB) | Best-fit: 5/6 thành công (P6 trượt, dư 770KB do phân mảnh ngoài).",
+      "steps": [
+        "First-fit: P1→B1(180), P2→B3(120), P3→B4(250), P4→B5(180), P5→dư B1(40), P6→dư B4(20) ⇒ 6/6 OK.",
+        "Best-fit: P1→B1(180), P2→B3(120), P3→B5(220), P4→B4(210), P5→dư B1(40), P6(230) không có lỗ nào đủ ⇒ 5/6."
+      ]
+    }
+  },
+  {
+    "id": "addr",
+    "num": "DẠNG 5",
+    "shortTitle": "5. Phân trang & Phân đoạn",
+    "title": "Dịch địa chỉ Phân trang (Paging) & Phân đoạn (Segmentation)",
+    "formulas": [
+      "4KB = 2¹² B ⇒ d = 12 bit (3 ký tự Hexa cuối)",
+      "S ≠ 4KB: p = A div S, d = A mod S → ĐCVL = f × S + d",
+      "Phân đoạn: d < Limit → ĐCVL = Base + d"
+    ],
+    "diagramKey": "addr",
+    "diagramCaption": "Sơ đồ tách địa chỉ logic 0x28F0 thành Page/Offset, tra bảng trang và ghép thành 0x88F0.",
+    "steps": [
+      "Phân trang nhanh (4KB): lấy 3 ký tự Hexa cuối làm offset d, phần đầu làm p → tra f → ghép [f | d].",
+      "Phân trang tổng quát (S ≠ 4KB): đổi Hexa ra thập phân A → tính p, d → tra f → ĐCVL = f × S + d → đổi lại Hexa.",
+      "Phân đoạn: tách (S, d) → tra Base, Limit → kiểm tra d < Limit → hợp lệ thì ĐCVL = Base + d, ngược lại báo lỗi tràn đoạn."
+    ],
+    "table": null,
+    "tip": "Phân mảnh nội = (Số trang × S) − Dung lượng thực. Phân trang bỏ phân mảnh ngoài nhưng vẫn còn phân mảnh nội.",
+    "practice": {
+      "prompt": "Thử làm nhanh (Câu 9 & 10): (a) Phân trang 4KB, địa chỉ logic 0x28F0, bảng trang PTE[2]→0x8. Tìm ĐCVL? (b) Phân đoạn offset 12 bit, địa chỉ logic 0x2A40, Seg 2 có Base=0x5000, Limit=0x0B00. Hợp lệ không, ĐCVL = ?",
+      "answer": "(a) 0x88F0 | (b) Hợp lệ → 0x5A40.",
+      "steps": [
+        "(a) 0x28F0 → p=0x2, d=0x8F0. PTE[2]=0x8 ⇒ ĐCVL = 0x88F0.",
+        "(b) 0x2A40 → S=0x2, d=0xA40. Vì 0xA40 < 0x0B00 (hợp lệ) ⇒ ĐCVL = 0x5000 + 0xA40 = 0x5A40."
+      ]
+    }
+  }
+];
+
+// ==================== TRA CỨU NHANH ĐÁP ÁN 11 BÀI TỰ LUẬN ====================
+const ALL_ESSAY_SOLUTIONS = [
+  {
+    "id": 1,
+    "title": "Câu 1 – SRTF (P1..P5)",
+    "result": "Gantt: |P1(0-2)|P2(2-7)|P3(7-8)|P4(8-9)|P3(9-11)|P1(11-17)|P5(17-21)| • Avg TAT = 7.6 • Avg WT = 3.4"
+  },
+  {
+    "id": 2,
+    "title": "Câu 2 – Priority Preemptive (P1..P4)",
+    "result": "Gantt: |P1(0-1)|P2(1-5)|P1(5-12)|P4(12-17)|P3(17-26)| • Avg TAT = 13.5 • Avg WT = 7"
+  },
+  {
+    "id": 3,
+    "title": "Câu 3 – Round Robin (q = 4)",
+    "result": "Gantt: |P1(0-8)|P2(8-12)|P3(12-16)|P4(16-19)|P2(19-20)|P3(20-22)| • Avg TAT = 11.75 • Avg WT = 6.25"
+  },
+  {
+    "id": 4,
+    "title": "Câu 4 – Banker",
+    "result": "Need: P0(3,2,3), P1(3,2,1), P2(3,3,2), P3(4,3,3), P4(6,3,3). An toàn: <P1,P2,P0,P3,P4>. Req P2=(1,0,1): KHÔNG đáp ứng ngay."
+  },
+  {
+    "id": 5,
+    "title": "Câu 5 – FIFO (15 tham chiếu, 3 khung)",
+    "result": "Page Fault = 11 (73.33%) • Page Hit = 4 (26.67%)"
+  },
+  {
+    "id": 6,
+    "title": "Câu 6 – LRU (15 tham chiếu, 3 khung)",
+    "result": "Page Fault = 10 (66.67%) • Page Hit = 5 (33.33%)"
+  },
+  {
+    "id": 7,
+    "title": "Câu 7 – OPT (15 tham chiếu, 3 khung)",
+    "result": "Page Fault = 8 (53.33%) • Page Hit = 7 (46.67%)"
+  },
+  {
+    "id": 8,
+    "title": "Câu 8 – First-fit vs Best-fit",
+    "result": "First-fit: 6/6 (dư 540KB) • Best-fit: 5/6 (P6 trượt, dư 770KB do phân mảnh ngoài)"
+  },
+  {
+    "id": 9,
+    "title": "Câu 9 – Phân trang 4KB (0x28F0)",
+    "result": "p=0x2, d=0x8F0, PTE[2]→0x8 ⇒ ĐCVL = 0x88F0"
+  },
+  {
+    "id": 10,
+    "title": "Câu 10 – Phân đoạn (0x2A40)",
+    "result": "S=0x2, d=0xA40 < 0x0B00 (hợp lệ) ⇒ 0x5000 + 0xA40 = 0x5A40"
+  },
+  {
+    "id": 11,
+    "title": "Câu 11 – Phân trang 2 KiB",
+    "result": "P1(3 trang: 1,3,6), P2(4 trang: 9,12,15,18), P3 thất bại. P1: 0x115A→0x315A | P2: 0x0A34→0x6234. Phân mảnh nội = 2.036B, trống = 4.096B."
   }
 ];

@@ -44,16 +44,14 @@
     }
   </script>
 
-  <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="min-h-screen flex flex-col transition-colors duration-200 selection:bg-amber-200 selection:text-ink-900">
 
-  <!-- ==================== STICKY TOP HEADER (EDITORIAL PILL STYLE) ==================== -->
+  <!-- ==================== STICKY TOP HEADER ==================== -->
   <header class="sticky top-0 z-40 bg-cream-100/90 dark:bg-[#121210]/90 backdrop-blur-md border-b border-cream-300/70 dark:border-stone-800">
     <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
 
-      <!-- Left Brand Circle + Serif Title -->
       <button type="button" onclick="switchTab('dashboard')" class="flex items-center gap-3.5 text-left group focus:outline-none">
         <div class="w-11 h-11 rounded-full bg-ink-900 dark:bg-cream-100 text-cream-50 dark:text-ink-900 flex items-center justify-center font-editorial font-bold text-lg tracking-tight shadow-sm group-hover:scale-105 transition shrink-0">
           OS
@@ -68,25 +66,27 @@
         </div>
       </button>
 
-      <!-- Center Floating White Pill Navigation -->
+      <!-- Center Floating Pill Nav (5 Separate Tabs) -->
       <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center gap-1 bg-white/95 dark:bg-stone-900/95 px-2 py-1.5 rounded-full border border-cream-300/80 dark:border-stone-800 shadow-[0_2px_12px_rgba(28,27,25,0.04)]">
-        <button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn px-5 py-2 rounded-full text-xs font-bold transition">
+        <button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn px-4 py-2 rounded-full text-xs font-bold transition">
           Tổng quan
         </button>
-        <button type="button" onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn px-5 py-2 rounded-full text-xs font-bold transition">
+        <button type="button" onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn px-4 py-2 rounded-full text-xs font-bold transition">
           Trắc nghiệm (179)
         </button>
-        <button type="button" onclick="switchTab('formulas')" data-tab="formulas" class="nav-btn px-5 py-2 rounded-full text-xs font-bold transition">
-          Tự luận &amp; Câu ngắn
+        <button type="button" onclick="switchTab('short-essay')" data-tab="short-essay" class="nav-btn px-4 py-2 rounded-full text-xs font-bold transition">
+          Tự luận ngắn (41)
         </button>
-        <button type="button" onclick="switchTab('stats')" data-tab="stats" class="nav-btn px-5 py-2 rounded-full text-xs font-bold transition">
+        <button type="button" onclick="switchTab('formulas')" data-tab="formulas" class="nav-btn px-4 py-2 rounded-full text-xs font-bold transition">
+          Tự luận (5 dạng)
+        </button>
+        <button type="button" onclick="switchTab('stats')" data-tab="stats" class="nav-btn px-4 py-2 rounded-full text-xs font-bold transition">
           Thống kê
         </button>
       </nav>
 
-      <!-- Right Dark Pill CTA + Theme Toggle -->
       <div class="flex items-center gap-2.5">
-        <button type="button" onclick="switchTab('quiz')" class="hidden sm:inline-flex items-center gap-3 pl-5 pr-2 py-1.5 rounded-full bg-ink-900 hover:bg-ink-800 dark:bg-cream-100 dark:hover:bg-white text-cream-50 dark:text-ink-900 text-xs font-bold shadow-sm transition group">
+        <button type="button" onclick="launchFinalMock()" class="hidden sm:inline-flex items-center gap-3 pl-5 pr-2 py-1.5 rounded-full bg-ink-900 hover:bg-ink-800 dark:bg-cream-100 dark:hover:bg-white text-cream-50 dark:text-ink-900 text-xs font-bold shadow-sm transition group">
           <span>Thi thử 50 câu</span>
           <span class="w-7 h-7 rounded-full bg-white dark:bg-ink-900 text-ink-900 dark:text-cream-50 flex items-center justify-center text-[11px] group-hover:translate-x-0.5 transition">
             <i class="fa-solid fa-arrow-right"></i>
@@ -105,7 +105,7 @@
   <!-- ==================== BODY SHELL WITH FLOATING LEFT RAIL ==================== -->
   <div class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 md:pb-14 flex gap-6 lg:gap-7 items-start">
 
-    <!-- Left Floating Vertical Icon Rail (Desktop) -->
+    <!-- Left Floating Vertical Icon Rail (Desktop - 5 tabs) -->
     <aside aria-label="Thanh truy cập nhanh" class="hidden md:flex flex-col items-center gap-2.5 sticky top-28 bg-white/95 dark:bg-stone-900/95 p-2 rounded-full border border-cream-300/90 dark:border-stone-800 shadow-[0_8px_24px_rgba(28,27,25,0.05)] shrink-0">
       <button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" title="Tổng quan" class="rail-btn w-10 h-10 rounded-full flex items-center justify-center text-sm transition">
         <i class="fa-solid fa-house"></i>
@@ -113,8 +113,11 @@
       <button type="button" onclick="switchTab('quiz')" data-tab="quiz" title="Trắc nghiệm (179 câu)" class="rail-btn w-10 h-10 rounded-full flex items-center justify-center text-sm transition">
         <i class="fa-regular fa-circle-question"></i>
       </button>
-      <button type="button" onclick="switchTab('formulas')" data-tab="formulas" title="Tự luận, Sơ đồ &amp; Câu ngắn" class="rail-btn w-10 h-10 rounded-full flex items-center justify-center text-sm transition">
-        <i class="fa-solid fa-microchip"></i>
+      <button type="button" onclick="switchTab('short-essay')" data-tab="short-essay" title="Tự luận ngắn (41 câu)" class="rail-btn w-10 h-10 rounded-full flex items-center justify-center text-sm transition">
+        <i class="fa-solid fa-pen-to-square"></i>
+      </button>
+      <button type="button" onclick="switchTab('formulas')" data-tab="formulas" title="Tự luận (5 dạng + Sơ đồ + Làm thử)" class="rail-btn w-10 h-10 rounded-full flex items-center justify-center text-sm transition">
+        <i class="fa-solid fa-diagram-project"></i>
       </button>
       <button type="button" onclick="switchTab('stats')" data-tab="stats" title="Thống kê tiến độ" class="rail-btn w-10 h-10 rounded-full flex items-center justify-center text-sm transition">
         <i class="fa-solid fa-chart-simple"></i>
@@ -124,33 +127,27 @@
     <!-- Main Dynamic Content -->
     <main class="flex-1 min-w-0">
 
-      <!-- ==================== TAB 1: DASHBOARD (LAYERED HERO + OVERLAID CARDS) ==================== -->
+      <!-- ==================== TAB 1: DASHBOARD ==================== -->
       <section id="tab-dashboard" class="tab-content animate-fade-slide space-y-8">
-
-        <!-- Layered Scenic Hero Container -->
-        <div class="relative rounded-[28px] overflow-hidden shadow-[0_20px_50px_rgba(28,27,25,0.12)] border border-cream-300/60 dark:border-stone-800 min-h-[540px] flex flex-col justify-between">
-          <!-- Background CPU / Motherboard Hardware Image -->
+        <div class="relative rounded-[28px] overflow-hidden shadow-[0_20px_50px_rgba(28,27,25,0.12)] border border-cream-300/60 dark:border-stone-800 min-h-[520px] flex flex-col justify-between">
           <img
             src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85"
             alt="Computer Architecture Microchip and Circuit Board"
             class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
           />
-          <!-- Multi-layer Atmospheric Gradient Scrim -->
-          <div class="absolute inset-0 bg-gradient-to-r from-[#0F1317]/90 via-[#12171D]/62 to-[#12171D]/35"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0F1317]/92 via-[#12171D]/66 to-[#12171D]/35"></div>
           <div class="absolute inset-0 bg-gradient-to-t from-[#0F1317]/94 via-transparent to-[#0F1317]/40"></div>
 
-          <!-- Top Hero Bar: Left Pills & Right Ghosted Manifesto -->
           <div class="relative z-10 p-6 sm:p-9 lg:px-11 lg:pt-9 flex items-start justify-between gap-4">
             <div class="flex flex-wrap items-center gap-2.5">
               <span class="glass-pill px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.14em] text-white">
                 HỌC PHẦN CR 250
               </span>
               <span class="px-4 py-1.5 rounded-full bg-amber-400/25 backdrop-blur-md border border-amber-300/40 text-amber-200 text-xs font-bold">
-                179 Trắc nghiệm • 40 Câu ngắn • 11 Tự luận
+                179 Trắc nghiệm • 41 Tự luận ngắn • 5 Dạng Tự luận
               </span>
             </div>
 
-            <!-- Subtle Layered Watermark Words Top Right -->
             <div class="hidden sm:flex flex-col items-end text-[11px] font-bold uppercase tracking-[0.22em] text-white/35 leading-relaxed select-none text-right">
               <span>VON NEUMANN</span>
               <span>PIPELINE 5 TẦNG</span>
@@ -159,84 +156,80 @@
             </div>
           </div>
 
-          <!-- Center Layered Typography Block -->
           <div class="relative z-10 px-6 sm:px-9 lg:px-11 my-auto py-4">
             <div class="relative max-w-2xl">
-              <div aria-hidden="true" class="font-editorial italic font-semibold text-4xl sm:text-6xl lg:text-[66px] text-white/35 tracking-tight leading-none select-none -mb-3 sm:-mb-5">
+              <div aria-hidden="true" class="font-editorial italic font-semibold text-4xl sm:text-6xl lg:text-[64px] text-white/35 tracking-tight leading-none select-none -mb-3 sm:-mb-5">
                 Ôn tập KTHP
               </div>
-
-              <h1 class="relative font-editorial font-bold text-4xl sm:text-6xl lg:text-[64px] text-white tracking-tight leading-[1.03] drop-shadow-sm">
+              <h1 class="relative font-editorial font-bold text-4xl sm:text-6xl lg:text-[62px] text-white tracking-tight leading-[1.03] drop-shadow-sm">
                 Kiến trúc Máy tính<br />
                 &amp; Hệ điều hành
               </h1>
-
               <p class="mt-4 text-xs sm:text-sm md:text-[15px] text-white/90 leading-relaxed max-w-xl font-normal">
-                Ngân hàng 179 câu trắc nghiệm kèm giải thích từ đề cương Review, cẩm nang tóm tắt 5 dạng giải nhanh tự luận, sơ đồ minh họa trực quan và toàn bộ 11 bài giải mẫu.
+                Tách riêng mục <strong>Tự luận ngắn</strong> có ô nhập bài làm + đáp án chi tiết, và mục <strong>Tự luận tinh giản</strong> gồm công thức, sơ đồ SVG tự vẽ, các bước giải ngắn gọn &amp; bài tập làm thử.
               </p>
 
-              <!-- Action Pill Buttons -->
               <div class="mt-6 flex flex-wrap items-center gap-3">
                 <button type="button" onclick="launchFinalMock()" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-cream-50 hover:bg-white text-ink-900 font-bold text-xs sm:text-sm shadow-md transition">
-                  <span>Thi thử 50 câu tổng hợp</span>
+                  <span>Thi thử 50 câu</span>
                   <i class="fa-solid fa-arrow-right text-xs"></i>
                 </button>
+                <button type="button" onclick="switchTab('short-essay')" class="glass-pill hover:bg-white/25 inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-white font-bold text-xs sm:text-sm transition">
+                  <i class="fa-solid fa-pen-to-square text-amber-300 text-xs"></i>
+                  <span>Luyện Tự luận ngắn</span>
+                </button>
                 <button type="button" onclick="switchTab('formulas')" class="glass-pill hover:bg-white/25 inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-white font-bold text-xs sm:text-sm transition">
-                  <i class="fa-solid fa-diagram-project text-amber-300 text-xs"></i>
-                  <span>Tóm tắt Tự luận &amp; Sơ đồ</span>
+                  <i class="fa-solid fa-diagram-project text-emerald-300 text-xs"></i>
+                  <span>Tự luận &amp; Sơ đồ</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Bottom Integrated 3-Card Bento Dock -->
           <div class="relative z-10 p-5 sm:p-7 lg:px-11 lg:pb-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
 
-              <!-- Bento 1: Featured Formula Guide (5 cols) -->
-              <div onclick="switchTab('formulas')" class="lg:col-span-5 glass-card-light rounded-2xl p-4 flex items-center gap-4 cursor-pointer hover:scale-[1.01] transition shadow-sm group">
+              <div onclick="switchTab('short-essay')" class="lg:col-span-5 glass-card-light rounded-2xl p-4 flex items-center gap-4 cursor-pointer hover:scale-[1.01] transition shadow-sm group">
                 <img
                   src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=300&q=80"
                   alt="Operating System Code and Architecture"
-                  class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover shrink-0 shadow-sm"
+                  class="w-20 h-20 sm:w-22 sm:h-22 rounded-xl object-cover shrink-0 shadow-sm"
                 />
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-ink-400 dark:text-stone-400">
-                    <span>CẨM NANG &amp; TỰ LUẬN</span>
-                    <span class="font-mono">SRTF • RR • BANKER</span>
+                    <span>MỤC MỚI TÁCH RIÊNG</span>
+                    <span class="font-mono">TEXTBOX + ĐÁP ÁN</span>
                   </div>
                   <h3 class="font-editorial font-bold text-lg sm:text-xl text-ink-900 dark:text-cream-50 mt-0.5 truncate">
-                    5 Dạng Tự Luận &amp; 11 Bài Giải
+                    41 Câu Tự Luận Ngắn
                   </h3>
                   <p class="text-[11px] sm:text-xs text-ink-600 dark:text-stone-300 mt-0.5 line-clamp-1">
-                    FIFO/LRU/OPT, First-fit, Phân trang &amp; Phân đoạn
+                    Gõ trực tiếp câu trả lời, tự lưu nháp, xem đáp án &amp; lời giải ngay dưới.
                   </p>
                   <div class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-800 dark:text-amber-300 group-hover:translate-x-0.5 transition">
-                    <span>Mở chế độ Che đáp án tự nhẩm</span>
+                    <span>Bắt đầu tự trả lời</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                   </div>
                 </div>
               </div>
 
-              <!-- Bento 2: 3 Live KPI Metrics (4 cols) -->
               <div class="lg:col-span-4 glass-card-light rounded-2xl p-4 sm:p-5 flex items-center justify-around text-center shadow-sm">
                 <div>
-                  <div id="dash-sessions" class="font-editorial font-bold text-3xl sm:text-4xl text-ink-900 dark:text-cream-50 tabular-nums leading-none">0</div>
-                  <div class="text-[11px] font-semibold text-ink-600 dark:text-stone-400 mt-2">Phiên đã làm</div>
+                  <div id="dash-sessions" class="font-editorial font-bold text-3xl text-ink-900 dark:text-cream-50 tabular-nums leading-none">0</div>
+                  <div class="text-[10px] font-semibold text-ink-600 dark:text-stone-400 mt-2">Phiên quiz</div>
                 </div>
                 <div class="h-10 w-px bg-ink-900/10 dark:bg-white/10"></div>
                 <div>
-                  <div id="dash-avg" class="font-editorial font-bold text-3xl sm:text-4xl text-emerald-800 dark:text-emerald-400 tabular-nums leading-none">0%</div>
-                  <div class="text-[11px] font-semibold text-ink-600 dark:text-stone-400 mt-2">Độ chính xác</div>
+                  <div id="dash-short-essay" class="font-editorial font-bold text-3xl text-emerald-800 dark:text-emerald-400 tabular-nums leading-none">0/41</div>
+                  <div class="text-[10px] font-semibold text-ink-600 dark:text-stone-400 mt-2">TL ngắn</div>
                 </div>
                 <div class="h-10 w-px bg-ink-900/10 dark:bg-white/10"></div>
                 <div>
-                  <div id="dash-essay" class="font-editorial font-bold text-3xl sm:text-4xl text-amber-800 dark:text-amber-400 tabular-nums leading-none">0/7</div>
-                  <div class="text-[11px] font-semibold text-ink-600 dark:text-stone-400 mt-2">Mục tự luận</div>
+                  <div id="dash-essay" class="font-editorial font-bold text-3xl text-amber-800 dark:text-amber-400 tabular-nums leading-none">0/5</div>
+                  <div class="text-[10px] font-semibold text-ink-600 dark:text-stone-400 mt-2">Dạng TL</div>
                 </div>
               </div>
 
-              <!-- Bento 3: Dark Wrong Questions Bank Card (3 cols) -->
               <button type="button" onclick="quickPracticeWrong()" class="lg:col-span-3 rounded-2xl bg-[#181715]/95 hover:bg-black text-cream-50 p-4 sm:p-5 text-left flex flex-col justify-between border border-white/10 shadow-sm transition group">
                 <div class="flex items-center justify-between w-full">
                   <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-stone-400">NGÂN HÀNG CÂU SAI</span>
@@ -256,7 +249,7 @@
           </div>
         </div>
 
-        <!-- Section 2: 04 Chuyên Đề Trọng Tâm (TEXT LAYER OVERLAID ON IMAGE CARDS) -->
+        <!-- 4 Chuyên Đề Trắc Nghiệm -->
         <div class="space-y-4">
           <div class="flex items-end justify-between gap-3 px-1">
             <div>
@@ -264,125 +257,65 @@
                 LỘ TRÌNH ÔN TẬP
               </div>
               <h2 class="font-editorial font-bold text-3xl sm:text-4xl text-ink-900 dark:text-cream-50 mt-0.5 leading-tight">
-                Phân Phần &amp; Phương Thức Luyện
+                Phân Phần Trắc Nghiệm
               </h2>
             </div>
-            <button type="button" onclick="switchTab('stats')" class="shrink-0 inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-4 py-2 rounded-2xl sm:rounded-full bg-cream-200/90 dark:bg-stone-800 hover:bg-cream-300 dark:hover:bg-stone-700 text-xs font-bold text-ink-900 dark:text-cream-100 transition">
+            <button type="button" onclick="switchTab('stats')" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cream-200/90 dark:bg-stone-800 hover:bg-cream-300 dark:hover:bg-stone-700 text-xs font-bold text-ink-900 dark:text-cream-100 transition">
               <span>Xem thống kê</span>
               <i class="fa-solid fa-arrow-right text-[11px]"></i>
             </button>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <!-- Card 1: Kiến trúc Máy tính & Pipeline (81 câu) -->
-            <div onclick="launchTopicQuiz('arch')" class="group cursor-pointer relative h-[280px] sm:h-[296px] rounded-[26px] overflow-hidden shadow-sm hover:shadow-xl border border-cream-300/60 dark:border-stone-800 flex flex-col justify-between p-5 sm:p-6 transition-all duration-300">
-              <img
-                src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80"
-                alt="CPU Processor and Computer Architecture"
-                class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-700"
-              />
+            <div onclick="launchTopicQuiz('arch')" class="group cursor-pointer relative h-[265px] rounded-[26px] overflow-hidden shadow-sm hover:shadow-xl border border-cream-300/60 dark:border-stone-800 flex flex-col justify-between p-5 sm:p-6 transition-all duration-300">
+              <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80" alt="CPU Processor" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-700" />
               <div class="absolute inset-0 topic-card-scrim"></div>
-
               <div class="relative z-10 flex items-center justify-between">
-                <span class="topic-card-pill px-3.5 py-1 rounded-full text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">
-                  PHẦN 1 • 81 CÂU
-                </span>
-                <span class="w-9 h-9 rounded-full bg-white/95 text-ink-900 flex items-center justify-center text-xs shadow-md group-hover:bg-amber-400 group-hover:scale-105 transition">
-                  <i class="fa-solid fa-play ml-0.5 text-[11px]"></i>
-                </span>
+                <span class="topic-card-pill px-3.5 py-1 rounded-full text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">PHẦN 1 • 81 CÂU</span>
+                <span class="w-9 h-9 rounded-full bg-white/95 text-ink-900 flex items-center justify-center text-xs shadow-md group-hover:bg-amber-400 transition"><i class="fa-solid fa-play ml-0.5 text-[11px]"></i></span>
               </div>
-
-              <div class="relative z-10 text-white space-y-1.5">
-                <h3 class="topic-card-title font-editorial font-bold text-2xl sm:text-[26px] leading-tight tracking-tight text-white">
-                  Kiến trúc CPU, Bus &amp; Pipeline
-                </h3>
-                <p class="topic-card-desc text-xs text-stone-100/95 leading-relaxed line-clamp-2">
-                  Von Neumann, Harvard, ALU/CU, Cache/RAM, CISC, ISA và Pipeline 5 tầng.
-                </p>
+              <div class="relative z-10 text-white space-y-1">
+                <h3 class="topic-card-title font-editorial font-bold text-2xl leading-tight text-white">Kiến trúc CPU, Bus &amp; Pipeline</h3>
+                <p class="topic-card-desc text-xs text-stone-100/95 line-clamp-2">Von Neumann, Harvard, ALU/CU, Cache/RAM, CISC, ISA và Pipeline 5 tầng.</p>
               </div>
             </div>
 
-            <!-- Card 2: HĐH, Ngắt, Tiến trình & Deadlock (57 câu) -->
-            <div onclick="launchTopicQuiz('os')" class="group cursor-pointer relative h-[280px] sm:h-[296px] rounded-[26px] overflow-hidden shadow-sm hover:shadow-xl border border-cream-300/60 dark:border-stone-800 flex flex-col justify-between p-5 sm:p-6 transition-all duration-300">
-              <img
-                src="https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=800&q=80"
-                alt="Operating System Terminal and Kernel"
-                class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-700"
-              />
+            <div onclick="launchTopicQuiz('os')" class="group cursor-pointer relative h-[265px] rounded-[26px] overflow-hidden shadow-sm hover:shadow-xl border border-cream-300/60 dark:border-stone-800 flex flex-col justify-between p-5 sm:p-6 transition-all duration-300">
+              <img src="https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=800&q=80" alt="OS Kernel" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-700" />
               <div class="absolute inset-0 topic-card-scrim"></div>
-
               <div class="relative z-10 flex items-center justify-between">
-                <span class="topic-card-pill px-3.5 py-1 rounded-full text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">
-                  PHẦN 2 • 57 CÂU
-                </span>
-                <span class="w-9 h-9 rounded-full bg-white/95 text-ink-900 flex items-center justify-center text-xs shadow-md group-hover:bg-amber-400 group-hover:scale-105 transition">
-                  <i class="fa-solid fa-play ml-0.5 text-[11px]"></i>
-                </span>
+                <span class="topic-card-pill px-3.5 py-1 rounded-full text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">PHẦN 2 • 57 CÂU</span>
+                <span class="w-9 h-9 rounded-full bg-white/95 text-ink-900 flex items-center justify-center text-xs shadow-md group-hover:bg-amber-400 transition"><i class="fa-solid fa-play ml-0.5 text-[11px]"></i></span>
               </div>
-
-              <div class="relative z-10 text-white space-y-1.5">
-                <h3 class="topic-card-title font-editorial font-bold text-2xl sm:text-[26px] leading-tight tracking-tight text-white">
-                  HĐH, Ngắt &amp; Tiến trình
-                </h3>
-                <p class="topic-card-desc text-xs text-stone-100/95 leading-relaxed line-clamp-2">
-                  Kernel, Shell, ISR/IVT, fork(), Thread, Lập lịch CPU, Pipe/Socket &amp; Banker.
-                </p>
+              <div class="relative z-10 text-white space-y-1">
+                <h3 class="topic-card-title font-editorial font-bold text-2xl leading-tight text-white">HĐH, Ngắt &amp; Tiến trình</h3>
+                <p class="topic-card-desc text-xs text-stone-100/95 line-clamp-2">Kernel, Shell, ISR/IVT, fork(), Thread, Lập lịch CPU, Pipe/Socket &amp; Banker.</p>
               </div>
             </div>
 
-            <!-- Card 3: Quản lý Bộ nhớ & Phân trang (13 câu) -->
-            <div onclick="launchTopicQuiz('mem')" class="group cursor-pointer relative h-[280px] sm:h-[296px] rounded-[26px] overflow-hidden shadow-sm hover:shadow-xl border border-cream-300/60 dark:border-stone-800 flex flex-col justify-between p-5 sm:p-6 transition-all duration-300">
-              <img
-                src="https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=800&q=80"
-                alt="RAM Memory Modules"
-                class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-700"
-              />
+            <div onclick="launchTopicQuiz('mem')" class="group cursor-pointer relative h-[265px] rounded-[26px] overflow-hidden shadow-sm hover:shadow-xl border border-cream-300/60 dark:border-stone-800 flex flex-col justify-between p-5 sm:p-6 transition-all duration-300">
+              <img src="https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=800&q=80" alt="RAM Memory" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-700" />
               <div class="absolute inset-0 topic-card-scrim"></div>
-
               <div class="relative z-10 flex items-center justify-between">
-                <span class="topic-card-pill px-3.5 py-1 rounded-full text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">
-                  PHẦN 3 • 13 CÂU
-                </span>
-                <span class="w-9 h-9 rounded-full bg-white/95 text-ink-900 flex items-center justify-center text-xs shadow-md group-hover:bg-amber-400 group-hover:scale-105 transition">
-                  <i class="fa-solid fa-play ml-0.5 text-[11px]"></i>
-                </span>
+                <span class="topic-card-pill px-3.5 py-1 rounded-full text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">PHẦN 3 • 13 CÂU</span>
+                <span class="w-9 h-9 rounded-full bg-white/95 text-ink-900 flex items-center justify-center text-xs shadow-md group-hover:bg-amber-400 transition"><i class="fa-solid fa-play ml-0.5 text-[11px]"></i></span>
               </div>
-
-              <div class="relative z-10 text-white space-y-1.5">
-                <h3 class="topic-card-title font-editorial font-bold text-2xl sm:text-[26px] leading-tight tracking-tight text-white">
-                  Quản lý Bộ nhớ &amp; Phân trang
-                </h3>
-                <p class="topic-card-desc text-xs text-stone-100/95 leading-relaxed line-clamp-2">
-                  MMU, TLB, nội/ngoại phân mảnh, đổi địa chỉ phân trang 4KB, Swapping &amp; Thrashing.
-                </p>
+              <div class="relative z-10 text-white space-y-1">
+                <h3 class="topic-card-title font-editorial font-bold text-2xl leading-tight text-white">Quản lý Bộ nhớ &amp; Phân trang</h3>
+                <p class="topic-card-desc text-xs text-stone-100/95 line-clamp-2">MMU, TLB, nội/ngoại phân mảnh, đổi địa chỉ phân trang 4KB &amp; Thrashing.</p>
               </div>
             </div>
 
-            <!-- Card 4: Hệ thống Tệp, I/O & RAID (28 câu) -->
-            <div onclick="launchTopicQuiz('fsio')" class="group cursor-pointer relative h-[280px] sm:h-[296px] rounded-[26px] overflow-hidden shadow-sm hover:shadow-xl border border-cream-300/60 dark:border-stone-800 flex flex-col justify-between p-5 sm:p-6 transition-all duration-300">
-              <img
-                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80"
-                alt="Server Storage Hard Disk and RAID"
-                class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-700"
-              />
+            <div onclick="launchTopicQuiz('fsio')" class="group cursor-pointer relative h-[265px] rounded-[26px] overflow-hidden shadow-sm hover:shadow-xl border border-cream-300/60 dark:border-stone-800 flex flex-col justify-between p-5 sm:p-6 transition-all duration-300">
+              <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Storage & RAID" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-700" />
               <div class="absolute inset-0 topic-card-scrim"></div>
-
               <div class="relative z-10 flex items-center justify-between">
-                <span class="topic-card-pill px-3.5 py-1 rounded-full text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">
-                  PHẦN 4 • 28 CÂU
-                </span>
-                <span class="w-9 h-9 rounded-full bg-white/95 text-ink-900 flex items-center justify-center text-xs shadow-md group-hover:bg-amber-400 group-hover:scale-105 transition">
-                  <i class="fa-solid fa-play ml-0.5 text-[11px]"></i>
-                </span>
+                <span class="topic-card-pill px-3.5 py-1 rounded-full text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">PHẦN 4 • 28 CÂU</span>
+                <span class="w-9 h-9 rounded-full bg-white/95 text-ink-900 flex items-center justify-center text-xs shadow-md group-hover:bg-amber-400 transition"><i class="fa-solid fa-play ml-0.5 text-[11px]"></i></span>
               </div>
-
-              <div class="relative z-10 text-white space-y-1.5">
-                <h3 class="topic-card-title font-editorial font-bold text-2xl sm:text-[26px] leading-tight tracking-tight text-white">
-                  Hệ thống Tệp, I/O &amp; RAID
-                </h3>
-                <p class="topic-card-desc text-xs text-stone-100/95 leading-relaxed line-clamp-2">
-                  FAT, Inode, Journaling, Controller, C-SCAN/LOOK/C-LOOK và RAID 0/1/5/10.
-                </p>
+              <div class="relative z-10 text-white space-y-1">
+                <h3 class="topic-card-title font-editorial font-bold text-2xl leading-tight text-white">Hệ thống Tệp, I/O &amp; RAID</h3>
+                <p class="topic-card-desc text-xs text-stone-100/95 line-clamp-2">FAT, Inode, Journaling, Controller, C-SCAN/LOOK/C-LOOK và RAID 0/1/5/10.</p>
               </div>
             </div>
           </div>
@@ -391,16 +324,12 @@
 
       <!-- ==================== TAB 2: MULTIPLE CHOICE QUIZ ==================== -->
       <section id="tab-quiz" class="tab-content hidden animate-fade-slide">
-
-        <!-- Setup Screen -->
         <div id="quiz-setup" class="max-w-2xl mx-auto bg-white dark:bg-stone-900 rounded-[26px] border border-cream-300 dark:border-stone-800 p-6 sm:p-9 shadow-sm space-y-6">
           <div class="flex items-start justify-between gap-4 pb-5 border-b border-cream-200 dark:border-stone-800">
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-ink-400 dark:text-stone-400">
-                NGÂN HÀNG 179 CÂU HỎI REVIEW CR 250
-              </div>
+              <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-ink-400 dark:text-stone-400">NGÂN HÀNG 179 CÂU HỎI REVIEW CR 250</div>
               <h2 class="font-editorial font-bold text-3xl text-ink-900 dark:text-cream-50 mt-1">Luyện Tập Trắc Nghiệm</h2>
-              <p class="text-xs sm:text-sm text-ink-600 dark:text-stone-400 mt-1">Tự động xáo trộn thứ tự câu hỏi và đảo vị trí các đáp án mỗi lượt thi.</p>
+              <p class="text-xs sm:text-sm text-ink-600 dark:text-stone-400 mt-1">Tự động xáo trộn thứ tự câu hỏi và đảo vị trí đáp án mỗi lượt thi.</p>
             </div>
             <div class="px-4 py-2.5 rounded-2xl bg-cream-100 dark:bg-stone-800 border border-cream-300 dark:border-stone-700 text-center shrink-0">
               <div class="font-editorial font-bold text-2xl text-ink-900 dark:text-cream-50 tabular-nums leading-none">179</div>
@@ -410,9 +339,7 @@
 
           <div class="space-y-5">
             <div>
-              <label for="quiz-topic" class="block text-xs font-bold uppercase tracking-wider text-ink-600 dark:text-stone-300 mb-2">
-                Chuyên đề ôn tập
-              </label>
+              <label for="quiz-topic" class="block text-xs font-bold uppercase tracking-wider text-ink-600 dark:text-stone-300 mb-2">Chuyên đề ôn tập</label>
               <select id="quiz-topic" class="w-full rounded-2xl border border-cream-300 dark:border-stone-700 bg-cream-50 dark:bg-stone-800 text-ink-900 dark:text-cream-50 px-4 py-3.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-ink-900 dark:focus:ring-cream-100">
                 <option value="all">Tất cả chuyên đề (Tổng hợp 179 câu)</option>
                 <option value="arch">Phần 1: Kiến trúc Máy tính, CPU &amp; Pipeline (81 câu)</option>
@@ -424,9 +351,7 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-ink-600 dark:text-stone-300 mb-2">
-                Số lượng câu hỏi mỗi phiên
-              </label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-ink-600 dark:text-stone-300 mb-2">Số lượng câu hỏi mỗi phiên</label>
               <div class="grid grid-cols-4 gap-2.5">
                 <button type="button" onclick="selectQuizCount(10)" class="q-count-btn py-2.5 rounded-full border text-xs sm:text-sm font-bold transition border-cream-300 dark:border-stone-700 bg-cream-50 dark:bg-stone-800 text-ink-900 dark:text-stone-200 hover:border-ink-900" data-count="10">10 câu</button>
                 <button type="button" onclick="selectQuizCount(25)" class="q-count-btn py-2.5 rounded-full border text-xs sm:text-sm font-bold transition border-cream-300 dark:border-stone-700 bg-cream-50 dark:bg-stone-800 text-ink-900 dark:text-stone-200 hover:border-ink-900" data-count="25">25 câu</button>
@@ -436,9 +361,7 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-ink-600 dark:text-stone-300 mb-2">
-                Chế độ làm bài
-              </label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-ink-600 dark:text-stone-300 mb-2">Chế độ làm bài</label>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button type="button" onclick="selectQuizMode('instant')" class="q-mode-btn active p-4 rounded-2xl border text-left transition border-ink-900 bg-cream-100 dark:border-cream-100 dark:bg-stone-800" data-mode="instant">
                   <div class="font-bold text-sm text-ink-900 dark:text-cream-50 flex items-center gap-2">
@@ -464,7 +387,6 @@
           </button>
         </div>
 
-        <!-- Active Quiz Screen -->
         <div id="quiz-active" class="hidden max-w-3xl mx-auto space-y-4">
           <div class="bg-white dark:bg-stone-900 p-4 sm:px-6 rounded-2xl border border-cream-300 dark:border-stone-800 flex items-center justify-between gap-4 shadow-sm">
             <div class="flex-1">
@@ -487,17 +409,10 @@
 
           <div class="bg-white dark:bg-stone-900 p-6 sm:p-9 rounded-[26px] border border-cream-300 dark:border-stone-800 shadow-sm">
             <div class="flex items-center gap-2 mb-3">
-              <span id="quiz-q-tag" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cream-100 dark:bg-stone-800 text-xs font-bold text-ink-600 dark:text-stone-300">
-                <span>Chuyên đề</span>
-              </span>
+              <span id="quiz-q-tag" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cream-100 dark:bg-stone-800 text-xs font-bold text-ink-600 dark:text-stone-300"><span>Chuyên đề</span></span>
             </div>
-
-            <h3 id="quiz-q-text" class="text-base sm:text-lg font-bold text-ink-900 dark:text-cream-50 leading-relaxed mb-6">
-              Nội dung câu hỏi...
-            </h3>
-
+            <h3 id="quiz-q-text" class="text-base sm:text-lg font-bold text-ink-900 dark:text-cream-50 leading-relaxed mb-6">Nội dung câu hỏi...</h3>
             <div id="quiz-options" class="space-y-3"></div>
-
             <div id="quiz-explanation" class="hidden mt-6 p-4 rounded-2xl bg-amber-50/90 dark:bg-stone-800 border border-amber-200 dark:border-stone-700 text-sm">
               <div class="font-bold text-amber-950 dark:text-amber-300 mb-1 flex items-center gap-2">
                 <i class="fa-solid fa-circle-info"></i>
@@ -509,39 +424,31 @@
 
           <div class="flex items-center justify-between gap-3">
             <button type="button" id="btn-prev-q" onclick="prevQuestion()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-stone-900 border border-cream-300 dark:border-stone-800 text-xs sm:text-sm font-bold text-ink-900 dark:text-stone-200 disabled:opacity-40 transition">
-              <i class="fa-solid fa-arrow-left"></i>
-              <span>Câu trước</span>
+              <i class="fa-solid fa-arrow-left"></i><span>Câu trước</span>
             </button>
             <div class="flex gap-2.5">
               <button type="button" id="btn-next-q" onclick="nextQuestion()" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-ink-900 hover:bg-ink-800 dark:bg-cream-100 dark:hover:bg-white text-cream-50 dark:text-ink-900 text-xs sm:text-sm font-bold shadow-sm transition">
-                <span>Câu tiếp theo</span>
-                <i class="fa-solid fa-arrow-right"></i>
+                <span>Câu tiếp theo</span><i class="fa-solid fa-arrow-right"></i>
               </button>
               <button type="button" id="btn-submit-quiz" onclick="finishQuizSession()" class="hidden inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow-sm transition">
-                <i class="fa-solid fa-check-double"></i>
-                <span>Nộp bài &amp; Chấm điểm</span>
+                <i class="fa-solid fa-check-double"></i><span>Nộp bài &amp; Chấm điểm</span>
               </button>
             </div>
           </div>
 
           <div class="bg-white dark:bg-stone-900 p-4 sm:px-6 rounded-2xl border border-cream-300 dark:border-stone-800 shadow-sm">
             <div class="text-[11px] font-bold uppercase tracking-wider text-ink-400 dark:text-stone-400 mb-3 flex items-center gap-2">
-              <i class="fa-solid fa-table-cells"></i>
-              <span>Bảng điều hướng câu hỏi</span>
+              <i class="fa-solid fa-table-cells"></i><span>Bảng điều hướng câu hỏi</span>
             </div>
             <div id="quiz-palette" class="flex flex-wrap gap-1.5"></div>
           </div>
         </div>
 
-        <!-- Result Screen -->
         <div id="quiz-result" class="hidden max-w-3xl mx-auto space-y-5">
           <div class="bg-white dark:bg-stone-900 p-6 sm:p-9 rounded-[26px] border border-cream-300 dark:border-stone-800 text-center shadow-sm">
-            <div id="result-badge" class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-ink-900 dark:bg-cream-100 text-cream-50 dark:text-ink-900 font-editorial text-4xl font-bold tabular-nums mb-3 shadow-sm">
-              8.5
-            </div>
+            <div id="result-badge" class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-ink-900 dark:bg-cream-100 text-cream-50 dark:text-ink-900 font-editorial text-4xl font-bold tabular-nums mb-3 shadow-sm">8.5</div>
             <h2 class="font-editorial font-bold text-3xl text-ink-900 dark:text-cream-50">Hoàn thành phiên luyện tập!</h2>
-            <p id="result-subtitle" class="text-sm text-ink-600 dark:text-stone-400 mt-1">Bạn trả lời đúng 42/50 câu trong 08:45</p>
-
+            <p id="result-subtitle" class="text-sm text-ink-600 dark:text-stone-400 mt-1">Bạn trả lời đúng 42/50 câu</p>
             <div class="grid grid-cols-3 gap-3 my-6 text-left">
               <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900">
                 <div class="text-xs text-emerald-800 dark:text-emerald-300 font-bold">Số câu đúng</div>
@@ -556,174 +463,180 @@
                 <div id="res-time" class="font-mono text-2xl sm:text-3xl font-bold text-ink-900 dark:text-cream-50 tabular-nums mt-1">00:00</div>
               </div>
             </div>
-
             <div class="flex flex-wrap justify-center gap-3">
               <button type="button" onclick="resetQuizToSetup()" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink-900 hover:bg-ink-800 dark:bg-cream-100 dark:text-ink-900 text-cream-50 text-xs sm:text-sm font-bold transition">
-                <i class="fa-solid fa-rotate-right"></i>
-                <span>Làm phiên mới</span>
+                <i class="fa-solid fa-rotate-right"></i><span>Làm phiên mới</span>
               </button>
               <button type="button" onclick="switchTab('stats')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cream-100 dark:bg-stone-800 text-ink-900 dark:text-stone-200 text-xs sm:text-sm font-bold hover:bg-cream-200 transition">
-                <i class="fa-solid fa-chart-column"></i>
-                <span>Xem lịch sử thống kê</span>
+                <i class="fa-solid fa-chart-column"></i><span>Xem lịch sử thống kê</span>
               </button>
             </div>
           </div>
-
           <div class="space-y-3">
-            <h3 class="font-editorial font-bold text-2xl text-ink-900 dark:text-cream-50">
-              Chi tiết đối chiếu đáp án
-            </h3>
+            <h3 class="font-editorial font-bold text-2xl text-ink-900 dark:text-cream-50">Chi tiết đối chiếu đáp án</h3>
             <div id="quiz-review-list" class="space-y-3"></div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 3: FORMULAS, DIAGRAMS, ESSAYS & SHORT QA ==================== -->
-      <section id="tab-formulas" class="tab-content hidden animate-fade-slide space-y-5">
+      <!-- ==================== TAB 3: TỰ LUẬN NGẮN (SEPARATED!) ==================== -->
+      <section id="tab-short-essay" class="tab-content hidden animate-fade-slide space-y-5">
+        <div class="bg-white dark:bg-stone-900 p-6 sm:px-8 sm:py-7 rounded-[24px] border border-cream-300/90 dark:border-stone-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-800 dark:text-amber-300">
+              MỤC TÁCH RIÊNG • 41 CÂU TỰ NHẬP ĐÁP ÁN
+            </div>
+            <h2 class="font-editorial font-bold text-3xl sm:text-4xl text-ink-900 dark:text-cream-50 mt-1">
+              Tự Luận Ngắn
+            </h2>
+            <p class="text-xs sm:text-sm text-ink-600 dark:text-stone-400 mt-1">
+              Gõ câu trả lời của bạn vào ô bên dưới (tự động lưu), sau đó bấm <strong>Xem đáp án &amp; lời giải</strong> để tự chấm.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <span id="short-essay-progress-pill" class="px-4 py-2.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-300 text-xs font-bold tabular-nums">
+              Đã thuộc 0/41
+            </span>
+            <button type="button" onclick="toggleAllShortAnswers(true)" class="px-4 py-2.5 rounded-full bg-ink-900 hover:bg-ink-800 dark:bg-cream-100 dark:text-ink-900 text-cream-50 text-xs font-bold transition">
+              Hiện tất cả đáp án
+            </button>
+            <button type="button" onclick="toggleAllShortAnswers(false)" class="px-4 py-2.5 rounded-full bg-cream-100 hover:bg-cream-200 dark:bg-stone-800 dark:text-stone-200 text-ink-900 text-xs font-bold transition">
+              Ẩn tất cả
+            </button>
+            <button type="button" onclick="clearShortEssayDrafts()" title="Xóa toàn bộ nội dung đã gõ trong các ô textbox" class="px-3.5 py-2.5 rounded-full bg-red-50 hover:bg-red-100 dark:bg-red-950/50 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900 text-xs font-bold transition">
+              <i class="fa-solid fa-eraser"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+          <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar" id="short-essay-pills"></div>
+          <div class="relative w-full sm:w-64 shrink-0">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-ink-400"></i>
+            <input type="text" id="short-essay-search" oninput="renderShortEssays()" placeholder="Tìm câu hỏi nhanh..." class="w-full pl-9 pr-4 py-2 rounded-full bg-white dark:bg-stone-900 border border-cream-300 dark:border-stone-700 text-xs font-medium text-ink-900 dark:text-cream-50 focus:outline-none focus:ring-2 focus:ring-amber-500/40" />
+          </div>
+        </div>
+
+        <!-- Short Essay Cards -->
+        <div id="short-essay-list" class="space-y-4"></div>
+      </section>
+
+      <!-- ==================== TAB 4: TỰ LUẬN (CONCISE, DIAGRAMS, STEPS & PRACTICE) ==================== -->
+      <section id="tab-formulas" class="tab-content hidden animate-fade-slide space-y-6">
         <div class="bg-white dark:bg-stone-900 p-6 sm:px-8 sm:py-7 rounded-[24px] border border-cream-300/90 dark:border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
           <div>
             <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-ink-400 dark:text-stone-400">
-              5 DẠNG TỰ LUẬN • 11 BÀI GIẢI • 40 CÂU HỎI NGẮN
+              TINH GIẢN ĐỂ HỌC NHANH • CÔNG THỨC • SƠ ĐỒ • LÀM THỬ
             </div>
             <h2 class="font-editorial font-bold text-3xl sm:text-4xl text-ink-900 dark:text-cream-50 mt-1">
-              Tóm Tắt Giải Nhanh &amp; Sơ Đồ Minh Họa
+              Tự Luận (5 Dạng Trọng Tâm)
             </h2>
             <p class="text-xs sm:text-sm text-ink-600 dark:text-stone-400 mt-1">
-              Bật chế độ <strong>Che lời giải</strong> để tự nhẩm công thức và các bước giải trước khi kiểm tra đáp án.
+              Mỗi dạng gồm: <strong>Công thức cốt lõi</strong>, <strong>sơ đồ SVG trực quan</strong>, <strong>3 bước làm gọn</strong> và <strong>bài tự luận làm thử</strong> ngay bên dưới.
             </p>
           </div>
-          <div class="flex flex-wrap gap-2 shrink-0">
-            <button type="button" id="btn-toggle-recall" onclick="toggleActiveRecall()" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-ink-900 hover:bg-ink-800 dark:bg-cream-100 dark:hover:bg-white text-cream-50 dark:text-ink-900 text-xs font-bold transition shadow-sm">
-              <i id="recall-icon" class="fa-regular fa-eye-slash"></i>
-              <span id="recall-text">Che lời giải (Tự nhẩm)</span>
-            </button>
-            <button type="button" onclick="launchTopicQuiz('mem')" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/40 dark:hover:bg-amber-900/60 text-amber-950 dark:text-amber-200 border border-amber-300/80 dark:border-amber-700/60 text-xs font-bold transition">
-              <i class="fa-solid fa-memory"></i>
-              <span>Luyện trắc nghiệm Bộ nhớ</span>
-            </button>
-          </div>
+          <span id="essay-progress-pill" class="shrink-0 px-4 py-2.5 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-300 text-xs font-bold tabular-nums">
+            Đã nắm 0/5 dạng
+          </span>
         </div>
 
         <!-- Pill Filter Bar -->
-        <div class="flex gap-2.5 overflow-x-auto pb-1 no-scrollbar" id="formula-pills"></div>
+        <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar" id="essay-pills"></div>
 
-        <!-- Visual Diagrams Card (Inline Crisp SVGs for CR 250) -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <!-- Diagram 1: Chu kỳ lệnh & Pipeline 5 tầng -->
-          <div class="bg-white dark:bg-stone-900 rounded-[24px] border border-cream-300/90 dark:border-stone-800 p-6 shadow-sm space-y-4">
-            <h3 class="font-editorial font-bold text-2xl text-ink-900 dark:text-amber-300">
-              Sơ đồ Chu kỳ lệnh &amp; Pipeline 5 tầng
-            </h3>
-            <svg viewBox="0 0 540 205" class="w-full h-auto rounded-xl bg-cream-50 dark:bg-stone-800/60 border border-cream-200 dark:border-stone-700 p-2" role="img" aria-label="Sơ đồ chu kỳ lệnh Fetch Decode Execute và Pipeline 5 tầng">
+        <!-- Concise 5 Essay Type Cards -->
+        <div id="essay-guides-list" class="space-y-6"></div>
+
+        <!-- Foundational Diagrams (Compact 2-column) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-2">
+          <div class="bg-white dark:bg-stone-900 rounded-[24px] border border-cream-300/90 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-3">
+            <h3 class="font-editorial font-bold text-2xl text-ink-900 dark:text-amber-300">Sơ đồ nền tảng: Pipeline 5 tầng</h3>
+            <svg viewBox="0 0 540 120" class="w-full h-auto rounded-xl bg-cream-50 dark:bg-stone-800/60 border border-cream-200 dark:border-stone-700 p-2" role="img" aria-label="Pipeline 5 tầng IF ID EX MEM WB">
               <defs>
-                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
                 </marker>
               </defs>
-              <!-- Fetch Decode Execute -->
-              <text x="16" y="24" font-size="11" font-weight="700" fill="#78716c" font-family="Plus Jakarta Sans, sans-serif">CHU KỲ LỆNH CƠ BẢN (CÂU 7 NGẮN)</text>
-              <rect x="20" y="38" width="125" height="44" rx="22" fill="#1C1B19"/>
-              <text x="82" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#FAF9F5" font-family="Plus Jakarta Sans, sans-serif">FETCH</text>
-              <line x1="148" y1="60" x2="198" y2="60" stroke="#b45309" stroke-width="2.5" marker-end="url(#arr)"/>
-              <rect x="204" y="38" width="132" height="44" rx="22" fill="#b45309"/>
-              <text x="270" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif">DECODE</text>
-              <line x1="339" y1="60" x2="389" y2="60" stroke="#b45309" stroke-width="2.5" marker-end="url(#arr)"/>
-              <rect x="395" y="38" width="125" height="44" rx="22" fill="#047857"/>
-              <text x="457" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif">EXECUTE</text>
-              <path d="M 457 82 C 457 104, 82 104, 82 85" fill="none" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+              <text x="16" y="24" font-size="11" font-weight="700" fill="#78716c" font-family="Plus Jakarta Sans, sans-serif">IF → ID → EX → MEM → WB  |  SỐ CHU KỲ = k + (n − 1)</text>
+              <rect x="20" y="42" width="84" height="54" rx="12" fill="#1C1B19"/>
+              <text x="62" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#FBBF24" font-family="JetBrains Mono, monospace">IF</text>
+              <text x="62" y="84" text-anchor="middle" font-size="9.5" fill="#E7E5E4" font-family="Plus Jakarta Sans, sans-serif">Lấy lệnh</text>
+              <line x1="106" y1="69" x2="122" y2="69" stroke="#b45309" stroke-width="2" marker-end="url(#arr-p)"/>
 
-              <!-- 5-stage pipeline -->
-              <text x="16" y="130" font-size="11" font-weight="700" fill="#78716c" font-family="Plus Jakarta Sans, sans-serif">PIPELINE 5 TẦNG (IF → ID → EX → MEM → WB)</text>
-              <rect x="20" y="144" width="84" height="42" rx="10" fill="#1C1B19"/>
-              <text x="62" y="163" text-anchor="middle" font-size="13" font-weight="800" fill="#FBBF24" font-family="JetBrains Mono, monospace">IF</text>
-              <text x="62" y="177" text-anchor="middle" font-size="9" fill="#E7E5E4" font-family="Plus Jakarta Sans, sans-serif">Lấy lệnh</text>
-              <line x1="106" y1="165" x2="122" y2="165" stroke="#78716c" stroke-width="2" marker-end="url(#arr)"/>
+              <rect x="125" y="42" width="84" height="54" rx="12" fill="#292524"/>
+              <text x="167" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#FBBF24" font-family="JetBrains Mono, monospace">ID</text>
+              <text x="167" y="84" text-anchor="middle" font-size="9.5" fill="#E7E5E4" font-family="Plus Jakarta Sans, sans-serif">Giải mã</text>
+              <line x1="211" y1="69" x2="227" y2="69" stroke="#b45309" stroke-width="2" marker-end="url(#arr-p)"/>
 
-              <rect x="125" y="144" width="84" height="42" rx="10" fill="#292524"/>
-              <text x="167" y="163" text-anchor="middle" font-size="13" font-weight="800" fill="#FBBF24" font-family="JetBrains Mono, monospace">ID</text>
-              <text x="167" y="177" text-anchor="middle" font-size="9" fill="#E7E5E4" font-family="Plus Jakarta Sans, sans-serif">Giải mã</text>
-              <line x1="211" y1="165" x2="227" y2="165" stroke="#78716c" stroke-width="2" marker-end="url(#arr)"/>
+              <rect x="230" y="42" width="84" height="54" rx="12" fill="#b45309"/>
+              <text x="272" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF" font-family="JetBrains Mono, monospace">EX</text>
+              <text x="272" y="84" text-anchor="middle" font-size="9.5" fill="#FEF3C7" font-family="Plus Jakarta Sans, sans-serif">Thực thi</text>
+              <line x1="316" y1="69" x2="332" y2="69" stroke="#b45309" stroke-width="2" marker-end="url(#arr-p)"/>
 
-              <rect x="230" y="144" width="84" height="42" rx="10" fill="#b45309"/>
-              <text x="272" y="163" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF" font-family="JetBrains Mono, monospace">EX</text>
-              <text x="272" y="177" text-anchor="middle" font-size="9" fill="#FEF3C7" font-family="Plus Jakarta Sans, sans-serif">Thực thi</text>
-              <line x1="316" y1="165" x2="332" y2="165" stroke="#78716c" stroke-width="2" marker-end="url(#arr)"/>
+              <rect x="335" y="42" width="84" height="54" rx="12" fill="#047857"/>
+              <text x="377" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF" font-family="JetBrains Mono, monospace">MEM</text>
+              <text x="377" y="84" text-anchor="middle" font-size="9.5" fill="#D1FAE5" font-family="Plus Jakarta Sans, sans-serif">Truy cập nhớ</text>
+              <line x1="421" y1="69" x2="437" y2="69" stroke="#b45309" stroke-width="2" marker-end="url(#arr-p)"/>
 
-              <rect x="335" y="144" width="84" height="42" rx="10" fill="#047857"/>
-              <text x="377" y="163" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF" font-family="JetBrains Mono, monospace">MEM</text>
-              <text x="377" y="177" text-anchor="middle" font-size="9" fill="#D1FAE5" font-family="Plus Jakarta Sans, sans-serif">Truy cập nhớ</text>
-              <line x1="421" y1="165" x2="437" y2="165" stroke="#78716c" stroke-width="2" marker-end="url(#arr)"/>
-
-              <rect x="440" y="144" width="80" height="42" rx="10" fill="#334155"/>
-              <text x="480" y="163" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF" font-family="JetBrains Mono, monospace">WB</text>
-              <text x="480" y="177" text-anchor="middle" font-size="9" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif">Ghi lại</text>
+              <rect x="440" y="42" width="80" height="54" rx="12" fill="#334155"/>
+              <text x="480" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF" font-family="JetBrains Mono, monospace">WB</text>
+              <text x="480" y="84" text-anchor="middle" font-size="9.5" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif">Ghi lại</text>
             </svg>
-            <p class="text-xs text-ink-600 dark:text-stone-400">
-              <strong>Công thức Speedup:</strong> Số chu kỳ thực hiện <em>n</em> lệnh với <em>k</em> tầng = <strong>k + (n − 1)</strong>. Ví dụ 1000 lệnh với 10 tầng cần <strong>1009 chu kỳ</strong>.
-            </p>
           </div>
 
-          <!-- Diagram 2: Tháp phân cấp bộ nhớ -->
-          <div class="bg-white dark:bg-stone-900 rounded-[24px] border border-cream-300/90 dark:border-stone-800 p-6 shadow-sm space-y-4">
-            <h3 class="font-editorial font-bold text-2xl text-ink-900 dark:text-amber-300">
-              Tháp Phân cấp Bộ nhớ (Memory Hierarchy)
-            </h3>
-            <svg viewBox="0 0 540 205" class="w-full h-auto rounded-xl bg-cream-50 dark:bg-stone-800/60 border border-cream-200 dark:border-stone-700 p-2" role="img" aria-label="Tháp phân cấp bộ nhớ từ Thanh ghi đến HDD">
-              <!-- Pyramid Layers -->
-              <polygon points="270,16 210,56 330,56" fill="#1C1B19"/>
-              <text x="270" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#FBBF24" font-family="Plus Jakarta Sans, sans-serif">Thanh ghi</text>
-
-              <polygon points="207,60 156,100 384,100 333,60" fill="#b45309"/>
-              <text x="270" y="85" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif">Cache (SRAM: L1 / L2 / L3)</text>
-
-              <polygon points="153,104 102,144 438,144 387,104" fill="#047857"/>
-              <text x="270" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif">Bộ nhớ chính – RAM (DRAM)</text>
-
-              <polygon points="99,148 48,188 492,188 441,148" fill="#44403C"/>
-              <text x="270" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#FAF9F5" font-family="Plus Jakarta Sans, sans-serif">Bộ nhớ ngoài (SSD / HDD / Đĩa quang)</text>
-
-              <!-- Side Labels -->
-              <text x="16" y="32" font-size="10" font-weight="700" fill="#047857" font-family="Plus Jakarta Sans, sans-serif">▲ Tốc độ cao</text>
-              <text x="16" y="46" font-size="10" font-weight="700" fill="#b45309" font-family="Plus Jakarta Sans, sans-serif">▲ Giá/bit cao</text>
-              <text x="415" y="32" font-size="10" font-weight="700" fill="#57534E" font-family="Plus Jakarta Sans, sans-serif">Dung lượng lớn ▼</text>
-              <text x="415" y="46" font-size="10" font-weight="700" fill="#57534E" font-family="Plus Jakarta Sans, sans-serif">Giá/bit thấp ▼</text>
+          <div class="bg-white dark:bg-stone-900 rounded-[24px] border border-cream-300/90 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-3">
+            <h3 class="font-editorial font-bold text-2xl text-ink-900 dark:text-amber-300">Sơ đồ nền tảng: Tháp Bộ nhớ</h3>
+            <svg viewBox="0 0 540 120" class="w-full h-auto rounded-xl bg-cream-50 dark:bg-stone-800/60 border border-cream-200 dark:border-stone-700 p-2" role="img" aria-label="Tháp phân cấp bộ nhớ">
+              <polygon points="270,8 220,34 320,34" fill="#1C1B19"/>
+              <text x="270" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FBBF24" font-family="Plus Jakarta Sans, sans-serif">Register</text>
+              <polygon points="217,37 166,62 374,62 323,37" fill="#b45309"/>
+              <text x="270" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif">Cache (SRAM L1/L2/L3)</text>
+              <polygon points="163,65 112,89 428,89 377,65" fill="#047857"/>
+              <text x="270" y="81" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif">RAM chính (DRAM)</text>
+              <polygon points="109,92 58,114 482,114 431,92" fill="#44403C"/>
+              <text x="270" y="107" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FAF9F5" font-family="Plus Jakarta Sans, sans-serif">Bộ nhớ ngoài (SSD / HDD)</text>
+              <text x="14" y="24" font-size="9.5" font-weight="700" fill="#047857" font-family="Plus Jakarta Sans, sans-serif">▲ Tốc độ cao</text>
+              <text x="14" y="39" font-size="9.5" font-weight="700" fill="#b45309" font-family="Plus Jakarta Sans, sans-serif">▲ Giá/bit cao</text>
+              <text x="415" y="24" font-size="9.5" font-weight="700" fill="#57534E" font-family="Plus Jakarta Sans, sans-serif">Dung lượng lớn ▼</text>
+              <text x="415" y="39" font-size="9.5" font-weight="700" fill="#57534E" font-family="Plus Jakarta Sans, sans-serif">Giá/bit thấp ▼</text>
             </svg>
-            <p class="text-xs text-ink-600 dark:text-stone-400">
-              <strong>Lưu ý nhanh:</strong> SRAM không cần refresh, đắt, dùng làm Cache. DRAM dung lượng lớn, rẻ hơn, dùng làm RAM chính.
-            </p>
           </div>
         </div>
 
-        <!-- Content Cards -->
-        <div id="formula-list" class="space-y-5"></div>
+        <!-- Compact Quick-Reference: 11 Classic Essay Answers -->
+        <details class="bg-white dark:bg-stone-900 rounded-[24px] border border-cream-300/90 dark:border-stone-800 p-5 sm:p-6 shadow-sm group">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-ink-400">TRA CỨU NHANH</div>
+              <h3 class="font-editorial font-bold text-2xl text-ink-900 dark:text-cream-50">Đáp số 11 bài Tự luận gốc (Câu 1 – 11)</h3>
+            </div>
+            <span class="w-9 h-9 rounded-full bg-cream-100 dark:bg-stone-800 flex items-center justify-center text-xs text-ink-600 dark:text-stone-300 group-open:rotate-180 transition">
+              <i class="fa-solid fa-chevron-down"></i>
+            </span>
+          </summary>
+          <div id="all-essay-solutions-list" class="mt-4 pt-4 border-t border-cream-200 dark:border-stone-800 grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </details>
       </section>
 
-      <!-- ==================== TAB 4: STATISTICS ==================== -->
+      <!-- ==================== TAB 5: STATISTICS ==================== -->
       <section id="tab-stats" class="tab-content hidden animate-fade-slide space-y-5">
         <div class="flex items-center justify-between">
           <div>
-            <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-ink-400 dark:text-stone-400">
-              BÁO CÁO TIẾN ĐỘ HỌC TẬP
-            </div>
+            <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-ink-400 dark:text-stone-400">BÁO CÁO TIẾN ĐỘ HỌC TẬP</div>
             <h2 class="font-editorial font-bold text-3xl text-ink-900 dark:text-cream-50 mt-0.5">Thống Kê &amp; Lịch Sử Ôn Tập</h2>
           </div>
           <button type="button" onclick="clearAllStats()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-red-700 bg-red-50 dark:bg-red-950/60 dark:text-red-300 border border-red-200 dark:border-red-900 hover:bg-red-100 transition">
-            <i class="fa-solid fa-trash-can"></i>
-            <span>Xóa dữ liệu</span>
+            <i class="fa-solid fa-trash-can"></i><span>Xóa dữ liệu</span>
           </button>
         </div>
 
         <div class="bg-white dark:bg-stone-900 p-6 sm:p-8 rounded-[24px] border border-cream-300 dark:border-stone-800 space-y-4 shadow-sm">
-          <h3 class="font-editorial font-bold text-2xl text-ink-900 dark:text-cream-50">
-            Mức độ nắm vững theo Phần học
-          </h3>
+          <h3 class="font-editorial font-bold text-2xl text-ink-900 dark:text-cream-50">Mức độ nắm vững theo Phần học</h3>
           <div id="topic-mastery-bars" class="space-y-4"></div>
         </div>
 
         <div class="bg-white dark:bg-stone-900 p-6 sm:p-8 rounded-[24px] border border-cream-300 dark:border-stone-800 shadow-sm">
-          <h3 class="font-editorial font-bold text-2xl text-ink-900 dark:text-cream-50 mb-4">
-            Lịch sử các phiên làm bài gần đây
-          </h3>
+          <h3 class="font-editorial font-bold text-2xl text-ink-900 dark:text-cream-50 mb-4">Lịch sử các phiên làm bài gần đây</h3>
           <div id="session-history-container" class="overflow-x-auto"></div>
         </div>
       </section>
@@ -731,27 +644,30 @@
     </main>
   </div>
 
-  <!-- ==================== LIQUID GLASS FLOATING TASKBAR (MOBILE) ==================== -->
-  <nav aria-label="Điều hướng di động" class="md:hidden fixed bottom-4 inset-x-3 z-50 liquid-glass-dock rounded-full p-1.5 grid grid-cols-4 gap-1">
-    <button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" class="mob-nav-btn liquid-tab-active flex flex-col items-center justify-center py-2 px-1 rounded-full text-[10px] font-bold transition-all duration-200">
-      <i class="fa-solid fa-house text-[13px] mb-0.5"></i>
+  <!-- ==================== LIQUID GLASS FLOATING TASKBAR (MOBILE - 5 TABS) ==================== -->
+  <nav aria-label="Điều hướng di động" class="md:hidden fixed bottom-4 inset-x-2.5 z-50 liquid-glass-dock rounded-full p-1.5 grid grid-cols-5 gap-1">
+    <button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" class="mob-nav-btn liquid-tab-active flex flex-col items-center justify-center py-2 px-0.5 rounded-full text-[9px] font-bold transition-all duration-200">
+      <i class="fa-solid fa-house text-[12px] mb-0.5"></i>
       <span class="truncate max-w-full">Tổng quan</span>
     </button>
-    <button type="button" onclick="switchTab('quiz')" data-tab="quiz" class="mob-nav-btn liquid-tab-inactive flex flex-col items-center justify-center py-2 px-1 rounded-full text-[10px] font-medium transition-all duration-200">
-      <i class="fa-regular fa-circle-check text-[13px] mb-0.5"></i>
-      <span class="truncate max-w-full">Trắc nghiệm</span>
+    <button type="button" onclick="switchTab('quiz')" data-tab="quiz" class="mob-nav-btn liquid-tab-inactive flex flex-col items-center justify-center py-2 px-0.5 rounded-full text-[9px] font-medium transition-all duration-200">
+      <i class="fa-regular fa-circle-check text-[12px] mb-0.5"></i>
+      <span class="truncate max-w-full">Quiz</span>
     </button>
-    <button type="button" onclick="switchTab('formulas')" data-tab="formulas" class="mob-nav-btn liquid-tab-inactive flex flex-col items-center justify-center py-2 px-1 rounded-full text-[10px] font-medium transition-all duration-200">
-      <i class="fa-solid fa-microchip text-[13px] mb-0.5"></i>
+    <button type="button" onclick="switchTab('short-essay')" data-tab="short-essay" class="mob-nav-btn liquid-tab-inactive flex flex-col items-center justify-center py-2 px-0.5 rounded-full text-[9px] font-medium transition-all duration-200">
+      <i class="fa-solid fa-pen-to-square text-[12px] mb-0.5"></i>
+      <span class="truncate max-w-full">TL ngắn</span>
+    </button>
+    <button type="button" onclick="switchTab('formulas')" data-tab="formulas" class="mob-nav-btn liquid-tab-inactive flex flex-col items-center justify-center py-2 px-0.5 rounded-full text-[9px] font-medium transition-all duration-200">
+      <i class="fa-solid fa-diagram-project text-[12px] mb-0.5"></i>
       <span class="truncate max-w-full">Tự luận</span>
     </button>
-    <button type="button" onclick="switchTab('stats')" data-tab="stats" class="mob-nav-btn liquid-tab-inactive flex flex-col items-center justify-center py-2 px-1 rounded-full text-[10px] font-medium transition-all duration-200">
-      <i class="fa-solid fa-chart-simple text-[13px] mb-0.5"></i>
+    <button type="button" onclick="switchTab('stats')" data-tab="stats" class="mob-nav-btn liquid-tab-inactive flex flex-col items-center justify-center py-2 px-0.5 rounded-full text-[9px] font-medium transition-all duration-200">
+      <i class="fa-solid fa-chart-simple text-[12px] mb-0.5"></i>
       <span class="truncate max-w-full">Thống kê</span>
     </button>
   </nav>
 
-  <!-- ==================== MODULAR SCRIPTS ==================== -->
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
